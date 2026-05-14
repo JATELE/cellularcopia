@@ -1,0 +1,2 @@
+[01-Apr-2026 23:36:42 America/New_York] PHP Warning:  require_once(../models/Usuario.php): failed to open stream: No such file or directory in /home/eboiskqx/rentaoo.com/app/views/login.php on line 6
+[01-Apr-2026 23:36:42 America/New_York] PHP Fatal error:  require_once(): Failed opening required '../models/Usuario.php' (include_path='.:/opt/cpanel/ea-php74/root/usr/share/pear') in /home/eboiskqx/rentaoo.com/app/views/login.php on line 6

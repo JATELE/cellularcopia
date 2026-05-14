@@ -1,0 +1,542 @@
+[22-Mar-2026 23:29:53 America/New_York] PHP Warning:  mysqli::__construct(): (HY000/1045): Access denied for user 'rentaoo26'@'localhost' (using password: YES) in /home/eboiskqx/rentaoo.com/app/models/conexion.php on line 20
+[22-Mar-2026 23:29:53 America/New_York] PHP Warning:  mysqli::query(): Couldn't fetch mysqli in /home/eboiskqx/rentaoo.com/app/models/conexion.php on line 29
+[22-Mar-2026 23:29:53 America/New_York] PHP Fatal error:  Uncaught Error: Call to a member function fetch_array() on bool in /home/eboiskqx/rentaoo.com/app/controllers/UserController.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/eboiskqx/rentaoo.com/app/controllers/UserController.php on line 12
+[22-Mar-2026 23:32:42 America/New_York] PHP Warning:  mysqli::__construct(): (HY000/1045): Access denied for user 'rentaoo26'@'localhost' (using password: YES) in /home/eboiskqx/rentaoo.com/app/models/conexion.php on line 20
+[22-Mar-2026 23:32:42 America/New_York] PHP Warning:  mysqli::query(): Couldn't fetch mysqli in /home/eboiskqx/rentaoo.com/app/models/conexion.php on line 29
+[22-Mar-2026 23:32:42 America/New_York] PHP Fatal error:  Uncaught Error: Call to a member function fetch_array() on bool in /home/eboiskqx/rentaoo.com/app/controllers/UserController.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/eboiskqx/rentaoo.com/app/controllers/UserController.php on line 12
+[22-Mar-2026 23:33:12 America/New_York] PHP Warning:  mysqli::__construct(): (HY000/1045): Access denied for user 'rentaoo26'@'localhost' (using password: YES) in /home/eboiskqx/rentaoo.com/app/models/conexion.php on line 20
+[22-Mar-2026 23:33:12 America/New_York] PHP Warning:  mysqli::query(): Couldn't fetch mysqli in /home/eboiskqx/rentaoo.com/app/models/conexion.php on line 29
+[22-Mar-2026 23:33:12 America/New_York] PHP Fatal error:  Uncaught Error: Call to a member function fetch_array() on bool in /home/eboiskqx/rentaoo.com/app/controllers/UserController.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/eboiskqx/rentaoo.com/app/controllers/UserController.php on line 12
+[22-Mar-2026 23:33:13 America/New_York] PHP Warning:  mysqli::__construct(): (HY000/1045): Access denied for user 'rentaoo26'@'localhost' (using password: YES) in /home/eboiskqx/rentaoo.com/app/models/conexion.php on line 20
+[22-Mar-2026 23:33:13 America/New_York] PHP Warning:  mysqli::query(): Couldn't fetch mysqli in /home/eboiskqx/rentaoo.com/app/models/conexion.php on line 29
+[22-Mar-2026 23:33:13 America/New_York] PHP Fatal error:  Uncaught Error: Call to a member function fetch_array() on bool in /home/eboiskqx/rentaoo.com/app/controllers/UserController.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/eboiskqx/rentaoo.com/app/controllers/UserController.php on line 12
+[22-Mar-2026 23:33:24 America/New_York] PHP Warning:  mysqli::__construct(): (HY000/1045): Access denied for user 'rentaoo26'@'localhost' (using password: YES) in /home/eboiskqx/rentaoo.com/app/models/conexion.php on line 20
+[22-Mar-2026 23:33:24 America/New_York] PHP Warning:  mysqli::query(): Couldn't fetch mysqli in /home/eboiskqx/rentaoo.com/app/models/conexion.php on line 29
+[22-Mar-2026 23:33:24 America/New_York] PHP Fatal error:  Uncaught Error: Call to a member function fetch_array() on bool in /home/eboiskqx/rentaoo.com/app/controllers/UserController.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/eboiskqx/rentaoo.com/app/controllers/UserController.php on line 12
+[22-Mar-2026 23:34:22 America/New_York] PHP Warning:  mysqli::__construct(): (HY000/1045): Access denied for user 'rentaoo26'@'localhost' (using password: YES) in /home/eboiskqx/rentaoo.com/app/models/conexion.php on line 20
+[22-Mar-2026 23:34:22 America/New_York] PHP Warning:  mysqli::query(): Couldn't fetch mysqli in /home/eboiskqx/rentaoo.com/app/models/conexion.php on line 29
+[22-Mar-2026 23:34:22 America/New_York] PHP Fatal error:  Uncaught Error: Call to a member function fetch_array() on bool in /home/eboiskqx/rentaoo.com/app/controllers/UserController.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/eboiskqx/rentaoo.com/app/controllers/UserController.php on line 12
+[22-Mar-2026 23:34:23 America/New_York] PHP Warning:  mysqli::__construct(): (HY000/1045): Access denied for user 'rentaoo26'@'localhost' (using password: YES) in /home/eboiskqx/rentaoo.com/app/models/conexion.php on line 20
+[22-Mar-2026 23:34:23 America/New_York] PHP Warning:  mysqli::query(): Couldn't fetch mysqli in /home/eboiskqx/rentaoo.com/app/models/conexion.php on line 29
+[22-Mar-2026 23:34:23 America/New_York] PHP Fatal error:  Uncaught Error: Call to a member function fetch_array() on bool in /home/eboiskqx/rentaoo.com/app/controllers/UserController.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/eboiskqx/rentaoo.com/app/controllers/UserController.php on line 12
+[22-Mar-2026 23:34:40 America/New_York] PHP Warning:  mysqli::__construct(): (HY000/1045): Access denied for user 'rentaoo26'@'localhost' (using password: YES) in /home/eboiskqx/rentaoo.com/app/models/conexion.php on line 20
+[22-Mar-2026 23:34:40 America/New_York] PHP Warning:  mysqli::query(): Couldn't fetch mysqli in /home/eboiskqx/rentaoo.com/app/models/conexion.php on line 29
+[22-Mar-2026 23:34:40 America/New_York] PHP Fatal error:  Uncaught Error: Call to a member function fetch_array() on bool in /home/eboiskqx/rentaoo.com/app/controllers/UserController.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/eboiskqx/rentaoo.com/app/controllers/UserController.php on line 12
+[22-Mar-2026 23:36:01 America/New_York] PHP Warning:  require_once(app/models/Usuario.php): failed to open stream: No such file or directory in /home/eboiskqx/rentaoo.com/app/controllers/UserController.php on line 2
+[22-Mar-2026 23:36:01 America/New_York] PHP Fatal error:  require_once(): Failed opening required 'app/models/Usuario.php' (include_path='.:/opt/cpanel/ea-php74/root/usr/share/pear') in /home/eboiskqx/rentaoo.com/app/controllers/UserController.php on line 2
+[22-Mar-2026 23:44:57 America/New_York] PHP Warning:  mysqli::__construct(): (HY000/1045): Access denied for user 'rentaoo26'@'localhost' (using password: YES) in /home/eboiskqx/rentaoo.com/app/models/conexion.php on line 20
+[22-Mar-2026 23:44:57 America/New_York] PHP Warning:  mysqli::query(): Couldn't fetch mysqli in /home/eboiskqx/rentaoo.com/app/models/conexion.php on line 29
+[22-Mar-2026 23:44:57 America/New_York] PHP Fatal error:  Uncaught Error: Call to a member function fetch_array() on bool in /home/eboiskqx/rentaoo.com/app/controllers/UserController.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/eboiskqx/rentaoo.com/app/controllers/UserController.php on line 16
+[22-Mar-2026 23:48:08 America/New_York] PHP Warning:  mysqli::__construct(): (HY000/1045): Access denied for user 'rentaoo26'@'localhost' (using password: YES) in /home/eboiskqx/rentaoo.com/app/models/conexion.php on line 20
+[22-Mar-2026 23:48:08 America/New_York] PHP Warning:  mysqli::query(): Couldn't fetch mysqli in /home/eboiskqx/rentaoo.com/app/models/conexion.php on line 29
+[22-Mar-2026 23:48:08 America/New_York] PHP Fatal error:  Uncaught Error: Call to a member function fetch_array() on bool in /home/eboiskqx/rentaoo.com/app/controllers/UserController.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/eboiskqx/rentaoo.com/app/controllers/UserController.php on line 16
+[22-Mar-2026 23:50:34 America/New_York] PHP Warning:  mysqli::__construct(): (HY000/1045): Access denied for user 'rentaoo26'@'localhost' (using password: YES) in /home/eboiskqx/rentaoo.com/app/models/conexion.php on line 20
+[22-Mar-2026 23:50:34 America/New_York] PHP Warning:  mysqli::query(): Couldn't fetch mysqli in /home/eboiskqx/rentaoo.com/app/models/conexion.php on line 29
+[22-Mar-2026 23:50:34 America/New_York] PHP Fatal error:  Uncaught Error: Call to a member function fetch_array() on bool in /home/eboiskqx/rentaoo.com/app/controllers/UserController.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/eboiskqx/rentaoo.com/app/controllers/UserController.php on line 16
+[22-Mar-2026 23:50:41 America/New_York] PHP Warning:  mysqli::__construct(): (HY000/1045): Access denied for user 'rentaoo26'@'localhost' (using password: YES) in /home/eboiskqx/rentaoo.com/app/models/conexion.php on line 20
+[22-Mar-2026 23:50:41 America/New_York] PHP Warning:  mysqli::query(): Couldn't fetch mysqli in /home/eboiskqx/rentaoo.com/app/models/conexion.php on line 29
+[22-Mar-2026 23:50:41 America/New_York] PHP Fatal error:  Uncaught Error: Call to a member function fetch_array() on bool in /home/eboiskqx/rentaoo.com/app/controllers/UserController.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/eboiskqx/rentaoo.com/app/controllers/UserController.php on line 16
+[23-Mar-2026 00:00:12 America/New_York] PHP Warning:  mysqli::__construct(): (HY000/1045): Access denied for user 'rentaoo26'@'localhost' (using password: YES) in /home/eboiskqx/rentaoo.com/app/models/conexion.php on line 20
+[23-Mar-2026 00:00:12 America/New_York] PHP Warning:  mysqli::query(): Couldn't fetch mysqli in /home/eboiskqx/rentaoo.com/app/models/conexion.php on line 29
+[23-Mar-2026 00:00:12 America/New_York] PHP Fatal error:  Uncaught Error: Call to a member function fetch_array() on bool in /home/eboiskqx/rentaoo.com/app/controllers/UserController.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/eboiskqx/rentaoo.com/app/controllers/UserController.php on line 16
+[23-Mar-2026 00:00:20 America/New_York] PHP Warning:  mysqli::__construct(): (HY000/1045): Access denied for user 'rentaoo26'@'localhost' (using password: YES) in /home/eboiskqx/rentaoo.com/app/models/conexion.php on line 20
+[23-Mar-2026 00:00:20 America/New_York] PHP Warning:  mysqli::query(): Couldn't fetch mysqli in /home/eboiskqx/rentaoo.com/app/models/conexion.php on line 29
+[23-Mar-2026 00:00:20 America/New_York] PHP Fatal error:  Uncaught Error: Call to a member function fetch_array() on bool in /home/eboiskqx/rentaoo.com/app/controllers/UserController.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/eboiskqx/rentaoo.com/app/controllers/UserController.php on line 16
+[23-Mar-2026 00:02:34 America/New_York] PHP Warning:  mysqli::__construct(): (HY000/1045): Access denied for user 'rentaoo26'@'localhost' (using password: YES) in /home/eboiskqx/rentaoo.com/app/models/conexion.php on line 20
+[23-Mar-2026 00:02:34 America/New_York] PHP Warning:  mysqli::query(): Couldn't fetch mysqli in /home/eboiskqx/rentaoo.com/app/models/conexion.php on line 29
+[26-Mar-2026 21:59:01 America/New_York] PHP Fatal error:  Uncaught Error: Call to a member function prepare() on null in /home/eboiskqx/rentaoo.com/app/controllers/ProductoController.php:147
+Stack trace:
+#0 {main}
+  thrown in /home/eboiskqx/rentaoo.com/app/controllers/ProductoController.php on line 147
+[26-Mar-2026 21:59:03 America/New_York] PHP Fatal error:  Uncaught Error: Call to a member function prepare() on null in /home/eboiskqx/rentaoo.com/app/controllers/ProductoController.php:147
+Stack trace:
+#0 {main}
+  thrown in /home/eboiskqx/rentaoo.com/app/controllers/ProductoController.php on line 147
+[26-Mar-2026 21:59:04 America/New_York] PHP Fatal error:  Uncaught Error: Call to a member function prepare() on null in /home/eboiskqx/rentaoo.com/app/controllers/ProductoController.php:147
+Stack trace:
+#0 {main}
+  thrown in /home/eboiskqx/rentaoo.com/app/controllers/ProductoController.php on line 147
+[26-Mar-2026 21:59:04 America/New_York] PHP Fatal error:  Uncaught Error: Call to a member function prepare() on null in /home/eboiskqx/rentaoo.com/app/controllers/ProductoController.php:147
+Stack trace:
+#0 {main}
+  thrown in /home/eboiskqx/rentaoo.com/app/controllers/ProductoController.php on line 147
+[26-Mar-2026 21:59:04 America/New_York] PHP Fatal error:  Uncaught Error: Call to a member function prepare() on null in /home/eboiskqx/rentaoo.com/app/controllers/ProductoController.php:147
+Stack trace:
+#0 {main}
+  thrown in /home/eboiskqx/rentaoo.com/app/controllers/ProductoController.php on line 147
+[26-Mar-2026 21:59:11 America/New_York] PHP Fatal error:  Uncaught Error: Call to a member function prepare() on null in /home/eboiskqx/rentaoo.com/app/controllers/ProductoController.php:147
+Stack trace:
+#0 {main}
+  thrown in /home/eboiskqx/rentaoo.com/app/controllers/ProductoController.php on line 147
+[26-Mar-2026 21:59:12 America/New_York] PHP Fatal error:  Uncaught Error: Call to a member function prepare() on null in /home/eboiskqx/rentaoo.com/app/controllers/ProductoController.php:147
+Stack trace:
+#0 {main}
+  thrown in /home/eboiskqx/rentaoo.com/app/controllers/ProductoController.php on line 147
+[26-Mar-2026 21:59:12 America/New_York] PHP Fatal error:  Uncaught Error: Call to a member function prepare() on null in /home/eboiskqx/rentaoo.com/app/controllers/ProductoController.php:147
+Stack trace:
+#0 {main}
+  thrown in /home/eboiskqx/rentaoo.com/app/controllers/ProductoController.php on line 147
+[26-Mar-2026 21:59:12 America/New_York] PHP Fatal error:  Uncaught Error: Call to a member function prepare() on null in /home/eboiskqx/rentaoo.com/app/controllers/ProductoController.php:147
+Stack trace:
+#0 {main}
+  thrown in /home/eboiskqx/rentaoo.com/app/controllers/ProductoController.php on line 147
+[26-Mar-2026 21:59:12 America/New_York] PHP Fatal error:  Uncaught Error: Call to a member function prepare() on null in /home/eboiskqx/rentaoo.com/app/controllers/ProductoController.php:147
+Stack trace:
+#0 {main}
+  thrown in /home/eboiskqx/rentaoo.com/app/controllers/ProductoController.php on line 147
+[26-Mar-2026 21:59:56 America/New_York] PHP Fatal error:  Uncaught Error: Call to a member function prepare() on null in /home/eboiskqx/rentaoo.com/app/controllers/ProductoController.php:147
+Stack trace:
+#0 {main}
+  thrown in /home/eboiskqx/rentaoo.com/app/controllers/ProductoController.php on line 147
+[26-Mar-2026 21:59:57 America/New_York] PHP Fatal error:  Uncaught Error: Call to a member function prepare() on null in /home/eboiskqx/rentaoo.com/app/controllers/ProductoController.php:147
+Stack trace:
+#0 {main}
+  thrown in /home/eboiskqx/rentaoo.com/app/controllers/ProductoController.php on line 147
+[26-Mar-2026 21:59:57 America/New_York] PHP Fatal error:  Uncaught Error: Call to a member function prepare() on null in /home/eboiskqx/rentaoo.com/app/controllers/ProductoController.php:147
+Stack trace:
+#0 {main}
+  thrown in /home/eboiskqx/rentaoo.com/app/controllers/ProductoController.php on line 147
+[26-Mar-2026 21:59:57 America/New_York] PHP Fatal error:  Uncaught Error: Call to a member function prepare() on null in /home/eboiskqx/rentaoo.com/app/controllers/ProductoController.php:147
+Stack trace:
+#0 {main}
+  thrown in /home/eboiskqx/rentaoo.com/app/controllers/ProductoController.php on line 147
+[26-Mar-2026 22:00:00 America/New_York] PHP Fatal error:  Uncaught Error: Call to a member function prepare() on null in /home/eboiskqx/rentaoo.com/app/controllers/ProductoController.php:147
+Stack trace:
+#0 {main}
+  thrown in /home/eboiskqx/rentaoo.com/app/controllers/ProductoController.php on line 147
+[26-Mar-2026 22:00:00 America/New_York] PHP Fatal error:  Uncaught Error: Call to a member function prepare() on null in /home/eboiskqx/rentaoo.com/app/controllers/ProductoController.php:147
+Stack trace:
+#0 {main}
+  thrown in /home/eboiskqx/rentaoo.com/app/controllers/ProductoController.php on line 147
+[26-Mar-2026 22:00:00 America/New_York] PHP Fatal error:  Uncaught Error: Call to a member function prepare() on null in /home/eboiskqx/rentaoo.com/app/controllers/ProductoController.php:147
+Stack trace:
+#0 {main}
+  thrown in /home/eboiskqx/rentaoo.com/app/controllers/ProductoController.php on line 147
+[26-Mar-2026 22:00:01 America/New_York] PHP Fatal error:  Uncaught Error: Call to a member function prepare() on null in /home/eboiskqx/rentaoo.com/app/controllers/ProductoController.php:147
+Stack trace:
+#0 {main}
+  thrown in /home/eboiskqx/rentaoo.com/app/controllers/ProductoController.php on line 147
+[26-Mar-2026 22:00:01 America/New_York] PHP Fatal error:  Uncaught Error: Call to a member function prepare() on null in /home/eboiskqx/rentaoo.com/app/controllers/ProductoController.php:147
+Stack trace:
+#0 {main}
+  thrown in /home/eboiskqx/rentaoo.com/app/controllers/ProductoController.php on line 147
+[26-Mar-2026 22:00:01 America/New_York] PHP Fatal error:  Uncaught Error: Call to a member function prepare() on null in /home/eboiskqx/rentaoo.com/app/controllers/ProductoController.php:147
+Stack trace:
+#0 {main}
+  thrown in /home/eboiskqx/rentaoo.com/app/controllers/ProductoController.php on line 147
+[26-Mar-2026 22:00:01 America/New_York] PHP Fatal error:  Uncaught Error: Call to a member function prepare() on null in /home/eboiskqx/rentaoo.com/app/controllers/ProductoController.php:147
+Stack trace:
+#0 {main}
+  thrown in /home/eboiskqx/rentaoo.com/app/controllers/ProductoController.php on line 147
+[26-Mar-2026 22:00:01 America/New_York] PHP Fatal error:  Uncaught Error: Call to a member function prepare() on null in /home/eboiskqx/rentaoo.com/app/controllers/ProductoController.php:147
+Stack trace:
+#0 {main}
+  thrown in /home/eboiskqx/rentaoo.com/app/controllers/ProductoController.php on line 147
+[26-Mar-2026 22:00:02 America/New_York] PHP Fatal error:  Uncaught Error: Call to a member function prepare() on null in /home/eboiskqx/rentaoo.com/app/controllers/ProductoController.php:147
+Stack trace:
+#0 {main}
+  thrown in /home/eboiskqx/rentaoo.com/app/controllers/ProductoController.php on line 147
+[26-Mar-2026 22:00:02 America/New_York] PHP Fatal error:  Uncaught Error: Call to a member function prepare() on null in /home/eboiskqx/rentaoo.com/app/controllers/ProductoController.php:147
+Stack trace:
+#0 {main}
+  thrown in /home/eboiskqx/rentaoo.com/app/controllers/ProductoController.php on line 147
+[26-Mar-2026 22:00:02 America/New_York] PHP Fatal error:  Uncaught Error: Call to a member function prepare() on null in /home/eboiskqx/rentaoo.com/app/controllers/ProductoController.php:147
+Stack trace:
+#0 {main}
+  thrown in /home/eboiskqx/rentaoo.com/app/controllers/ProductoController.php on line 147
+[26-Mar-2026 22:01:20 America/New_York] PHP Fatal error:  Uncaught Error: Call to a member function prepare() on null in /home/eboiskqx/rentaoo.com/app/controllers/ProductoController.php:147
+Stack trace:
+#0 {main}
+  thrown in /home/eboiskqx/rentaoo.com/app/controllers/ProductoController.php on line 147
+[26-Mar-2026 22:01:35 America/New_York] PHP Fatal error:  Uncaught Error: Call to a member function prepare() on null in /home/eboiskqx/rentaoo.com/app/controllers/ProductoController.php:147
+Stack trace:
+#0 {main}
+  thrown in /home/eboiskqx/rentaoo.com/app/controllers/ProductoController.php on line 147
+[26-Mar-2026 22:01:36 America/New_York] PHP Fatal error:  Uncaught Error: Call to a member function prepare() on null in /home/eboiskqx/rentaoo.com/app/controllers/ProductoController.php:147
+Stack trace:
+#0 {main}
+  thrown in /home/eboiskqx/rentaoo.com/app/controllers/ProductoController.php on line 147
+[26-Mar-2026 22:01:37 America/New_York] PHP Fatal error:  Uncaught Error: Call to a member function prepare() on null in /home/eboiskqx/rentaoo.com/app/controllers/ProductoController.php:147
+Stack trace:
+#0 {main}
+  thrown in /home/eboiskqx/rentaoo.com/app/controllers/ProductoController.php on line 147
+[26-Mar-2026 22:01:44 America/New_York] PHP Fatal error:  Uncaught Error: Call to a member function prepare() on null in /home/eboiskqx/rentaoo.com/app/controllers/ProductoController.php:147
+Stack trace:
+#0 {main}
+  thrown in /home/eboiskqx/rentaoo.com/app/controllers/ProductoController.php on line 147
+[26-Mar-2026 22:01:52 America/New_York] PHP Fatal error:  Uncaught Error: Call to a member function prepare() on null in /home/eboiskqx/rentaoo.com/app/controllers/ProductoController.php:147
+Stack trace:
+#0 {main}
+  thrown in /home/eboiskqx/rentaoo.com/app/controllers/ProductoController.php on line 147
+[26-Mar-2026 22:04:02 America/New_York] PHP Fatal error:  Uncaught Error: Call to a member function prepare() on null in /home/eboiskqx/rentaoo.com/app/controllers/ProductoController.php:147
+Stack trace:
+#0 {main}
+  thrown in /home/eboiskqx/rentaoo.com/app/controllers/ProductoController.php on line 147
+[26-Mar-2026 22:04:44 America/New_York] PHP Fatal error:  Uncaught Error: Call to a member function prepare() on null in /home/eboiskqx/rentaoo.com/app/controllers/ProductoController.php:147
+Stack trace:
+#0 {main}
+  thrown in /home/eboiskqx/rentaoo.com/app/controllers/ProductoController.php on line 147
+[11-Apr-2026 19:53:57 America/New_York] 📧 Reserva #11 guardada para: jeissonandrespacayacardenas@gmail.com
+[11-Apr-2026 19:53:57 America/New_York] MAKE HTTP: 200 | ERROR: ninguno
+[11-Apr-2026 19:53:57 America/New_York] ZAPIER HTTP: 200 | ERROR: ninguno
+[11-Apr-2026 19:59:04 America/New_York] 📧 Reserva #12 guardada para: jeissonandrespacayacardenas@gmail.com
+[11-Apr-2026 19:59:04 America/New_York] MAKE HTTP: 200 | ERROR: ninguno
+[11-Apr-2026 19:59:04 America/New_York] ZAPIER HTTP: 200 | ERROR: ninguno
+[11-Apr-2026 20:02:34 America/New_York] 📧 Reserva #13 guardada para: jeissonandrespacayacardenas@gmail.com
+[11-Apr-2026 20:02:34 America/New_York] MAKE HTTP: 200 | ERROR: ninguno
+[11-Apr-2026 20:02:34 America/New_York] ZAPIER HTTP: 200 | ERROR: ninguno
+[11-Apr-2026 20:08:06 America/New_York] 📧 Reserva #14 guardada para: jeissonandrespacayacardenas@gmail.com
+[11-Apr-2026 20:08:06 America/New_York] MAKE HTTP: 200 | ERROR: ninguno
+[11-Apr-2026 20:08:06 America/New_York] ZAPIER HTTP: 200 | ERROR: ninguno
+[11-Apr-2026 20:09:47 America/New_York] 📧 Reserva #15 guardada para: jeissonandrespacayacardenas@gmail.com
+[11-Apr-2026 20:09:47 America/New_York] MAKE HTTP: 200 | ERROR: ninguno
+[11-Apr-2026 20:09:47 America/New_York] ZAPIER HTTP: 200 | ERROR: ninguno
+[11-Apr-2026 20:10:23 America/New_York] 📧 Reserva #16 guardada para: jeissonandrespacayacardenas@gmail.com
+[11-Apr-2026 20:10:23 America/New_York] MAKE HTTP: 200 | ERROR: ninguno
+[11-Apr-2026 20:10:23 America/New_York] ZAPIER HTTP: 200 | ERROR: ninguno
+[11-Apr-2026 20:23:13 America/New_York] 📧 Reserva #17 guardada para: 22@dd.com
+[11-Apr-2026 20:23:13 America/New_York] MAKE HTTP: 200 | ERROR: ninguno
+[11-Apr-2026 20:23:13 America/New_York] ZAPIER HTTP: 200 | ERROR: ninguno
+[11-Apr-2026 20:24:13 America/New_York] 📧 Reserva #18 guardada para: 22@dd.com
+[11-Apr-2026 20:24:13 America/New_York] MAKE HTTP: 200 | ERROR: ninguno
+[11-Apr-2026 20:24:13 America/New_York] ZAPIER HTTP: 200 | ERROR: ninguno
+[14-Apr-2026 22:41:40 America/New_York] 📧 Reserva #19 guardada para: jeissonandrespacayacardenas@gmail.com
+[14-Apr-2026 22:41:40 America/New_York] MAKE HTTP: 200 | ERROR: ninguno
+[14-Apr-2026 22:41:40 America/New_York] ZAPIER HTTP: 200 | ERROR: ninguno
+[16-Apr-2026 23:04:27 America/New_York] 📧 Reserva #20 guardada para: jeissonandrespacayacardenas@gmail.com
+[16-Apr-2026 23:04:27 America/New_York] MAKE HTTP: 200 | ERROR: ninguno
+[16-Apr-2026 23:04:27 America/New_York] ZAPIER HTTP: 404 | ERROR: ninguno
+[16-Apr-2026 23:46:29 America/New_York] 📧 Reserva #21 guardada para: jeissonandrespacayacardenas@gmail.com
+[16-Apr-2026 23:46:29 America/New_York] MAKE HTTP: 200 | ERROR: ninguno
+[16-Apr-2026 23:46:29 America/New_York] ZAPIER HTTP: 404 | ERROR: ninguno
+[17-Apr-2026 22:04:25 America/New_York] 📧 Reserva #22 guardada para: jeissonandrespacayacardenas@gmail.com
+[17-Apr-2026 22:04:25 America/New_York] MAKE HTTP: 200 | ERROR: ninguno
+[17-Apr-2026 22:04:25 America/New_York] ZAPIER HTTP: 404 | ERROR: ninguno
+[17-Apr-2026 22:28:44 America/New_York] 📧 Reserva #23 guardada para: jeissonandrespacayacardenas@gmail.com
+[17-Apr-2026 22:28:44 America/New_York] MAKE HTTP: 200 | ERROR: ninguno
+[17-Apr-2026 22:28:44 America/New_York] ZAPIER HTTP: 404 | ERROR: ninguno
+[18-Apr-2026 09:33:03 America/New_York] 📧 Reserva #24 guardada para: jsotomayorhinostroza8@gmail.com
+[18-Apr-2026 09:33:03 America/New_York] MAKE HTTP: 200 | ERROR: ninguno
+[18-Apr-2026 09:33:03 America/New_York] ZAPIER HTTP: 404 | ERROR: ninguno
+[18-Apr-2026 09:38:08 America/New_York] 📧 Reserva #25 guardada para: jsotomayorhinostroza8@gmail.com
+[18-Apr-2026 09:38:08 America/New_York] MAKE HTTP: 200 | ERROR: ninguno
+[18-Apr-2026 09:38:08 America/New_York] ZAPIER HTTP: 404 | ERROR: ninguno
+[19-Apr-2026 12:20:40 America/New_York] 📧 Reserva #26 guardada para: jpalomino.bullon@gmail.com
+[19-Apr-2026 12:20:40 America/New_York] MAKE HTTP: 200 | ERROR: ninguno
+[19-Apr-2026 12:20:40 America/New_York] ZAPIER HTTP: 404 | ERROR: ninguno
+[21-Apr-2026 12:05:49 America/New_York] PHP Parse error:  syntax error, unexpected end of file, expecting function (T_FUNCTION) or const (T_CONST) in /home/eboiskqx/rentaoo.com/app/models/Clientes.php on line 178
+[21-Apr-2026 12:59:19 America/New_York] 📧 Reserva #27 guardada para: marcos2@dd.com
+[21-Apr-2026 12:59:19 America/New_York] MAKE HTTP: 200 | ERROR: ninguno
+[21-Apr-2026 12:59:19 America/New_York] ZAPIER HTTP: 404 | ERROR: ninguno
+[21-Apr-2026 12:59:39 America/New_York] PHP Fatal error:  Cannot redeclare Clientes::loginClientePorCorreo() in /home/eboiskqx/rentaoo.com/app/models/Clientes.php on line 216
+[21-Apr-2026 12:59:43 America/New_York] PHP Fatal error:  Cannot redeclare Clientes::loginClientePorCorreo() in /home/eboiskqx/rentaoo.com/app/models/Clientes.php on line 216
+[21-Apr-2026 12:59:53 America/New_York] PHP Fatal error:  Cannot redeclare Clientes::loginClientePorCorreo() in /home/eboiskqx/rentaoo.com/app/models/Clientes.php on line 216
+[21-Apr-2026 13:10:18 America/New_York] PHP Fatal error:  Cannot redeclare Clientes::loginClientePorCorreo() in /home/eboiskqx/rentaoo.com/app/models/Clientes.php on line 216
+[21-Apr-2026 13:10:24 America/New_York] PHP Fatal error:  Cannot redeclare Clientes::loginClientePorCorreo() in /home/eboiskqx/rentaoo.com/app/models/Clientes.php on line 216
+[21-Apr-2026 13:43:12 America/New_York] PHP Fatal error:  Cannot redeclare Clientes::loginClientePorCorreo() in /home/eboiskqx/rentaoo.com/app/models/Clientes.php on line 216
+[21-Apr-2026 13:44:04 America/New_York] PHP Fatal error:  Cannot redeclare Clientes::loginClientePorCorreo() in /home/eboiskqx/rentaoo.com/app/models/Clientes.php on line 216
+[25-Apr-2026 12:03:39 America/New_York] 📧 Reserva #28 guardada para: jpalomin3o.bullon@gmail.com
+[25-Apr-2026 12:03:39 America/New_York] MAKE HTTP: 200 | ERROR: ninguno
+[25-Apr-2026 12:03:39 America/New_York] ZAPIER HTTP: 200 | ERROR: ninguno
+[26-Apr-2026 01:30:20 America/New_York] PHP Fatal error:  Uncaught Error: Call to undefined method Clientes::cliente_tiene_reservas() in /home/eboiskqx/rentaoo.com/app/controllers/clientecontroller.php:118
+Stack trace:
+#0 {main}
+  thrown in /home/eboiskqx/rentaoo.com/app/controllers/clientecontroller.php on line 118
+[26-Apr-2026 01:30:39 America/New_York] PHP Fatal error:  Uncaught Error: Call to undefined method Clientes::existeCorreoEnOtro() in /home/eboiskqx/rentaoo.com/app/controllers/clientecontroller.php:137
+Stack trace:
+#0 {main}
+  thrown in /home/eboiskqx/rentaoo.com/app/controllers/clientecontroller.php on line 137
+[26-Apr-2026 01:30:51 America/New_York] PHP Fatal error:  Uncaught Error: Call to undefined method Clientes::existeCorreoEnOtro() in /home/eboiskqx/rentaoo.com/app/controllers/clientecontroller.php:137
+Stack trace:
+#0 {main}
+  thrown in /home/eboiskqx/rentaoo.com/app/controllers/clientecontroller.php on line 137
+[26-Apr-2026 01:31:18 America/New_York] PHP Fatal error:  Uncaught Error: Call to undefined method Clientes::existeCorreoEnOtro() in /home/eboiskqx/rentaoo.com/app/controllers/clientecontroller.php:137
+Stack trace:
+#0 {main}
+  thrown in /home/eboiskqx/rentaoo.com/app/controllers/clientecontroller.php on line 137
+[26-Apr-2026 01:33:37 America/New_York] PHP Fatal error:  Uncaught Error: Call to undefined method Clientes::existeCorreoEnOtro() in /home/eboiskqx/rentaoo.com/app/controllers/clientecontroller.php:137
+Stack trace:
+#0 {main}
+  thrown in /home/eboiskqx/rentaoo.com/app/controllers/clientecontroller.php on line 137
+[26-Apr-2026 01:40:08 America/New_York] PHP Fatal error:  Uncaught Error: Call to undefined method Clientes::existeCorreoEnOtro() in /home/eboiskqx/rentaoo.com/app/controllers/clientecontroller.php:137
+Stack trace:
+#0 {main}
+  thrown in /home/eboiskqx/rentaoo.com/app/controllers/clientecontroller.php on line 137
+[26-Apr-2026 01:40:30 America/New_York] PHP Fatal error:  Uncaught Error: Call to undefined method Clientes::existeCorreoEnOtro() in /home/eboiskqx/rentaoo.com/app/controllers/clientecontroller.php:137
+Stack trace:
+#0 {main}
+  thrown in /home/eboiskqx/rentaoo.com/app/controllers/clientecontroller.php on line 137
+[29-Apr-2026 22:51:32 America/New_York] PHP Fatal error:  Uncaught Error: Class 'Reservas' not found in /home/eboiskqx/rentaoo.com/app/controllers/ReservaController.php:4
+Stack trace:
+#0 {main}
+  thrown in /home/eboiskqx/rentaoo.com/app/controllers/ReservaController.php on line 4
+[29-Apr-2026 22:51:32 America/New_York] PHP Fatal error:  Uncaught Error: Class 'Reservas' not found in /home/eboiskqx/rentaoo.com/app/controllers/ReservaController.php:4
+Stack trace:
+#0 {main}
+  thrown in /home/eboiskqx/rentaoo.com/app/controllers/ReservaController.php on line 4
+[29-Apr-2026 22:54:03 America/New_York] PHP Fatal error:  Uncaught Error: Class 'Reservas' not found in /home/eboiskqx/rentaoo.com/app/controllers/ReservaController.php:4
+Stack trace:
+#0 {main}
+  thrown in /home/eboiskqx/rentaoo.com/app/controllers/ReservaController.php on line 4
+[29-Apr-2026 22:55:08 America/New_York] PHP Fatal error:  Uncaught Error: Class 'Reservas' not found in /home/eboiskqx/rentaoo.com/app/controllers/ReservaController.php:4
+Stack trace:
+#0 {main}
+  thrown in /home/eboiskqx/rentaoo.com/app/controllers/ReservaController.php on line 4
+[29-Apr-2026 22:59:42 America/New_York] PHP Fatal error:  Uncaught Error: Class 'Reservas' not found in /home/eboiskqx/rentaoo.com/app/controllers/ReservaController.php:4
+Stack trace:
+#0 {main}
+  thrown in /home/eboiskqx/rentaoo.com/app/controllers/ReservaController.php on line 4
+[29-Apr-2026 22:59:46 America/New_York] PHP Fatal error:  Uncaught Error: Class 'Reservas' not found in /home/eboiskqx/rentaoo.com/app/controllers/ReservaController.php:4
+Stack trace:
+#0 {main}
+  thrown in /home/eboiskqx/rentaoo.com/app/controllers/ReservaController.php on line 4
+[29-Apr-2026 23:00:29 America/New_York] PHP Fatal error:  Uncaught Error: Class 'Reservas' not found in /home/eboiskqx/rentaoo.com/app/controllers/ReservaController.php:4
+Stack trace:
+#0 {main}
+  thrown in /home/eboiskqx/rentaoo.com/app/controllers/ReservaController.php on line 4
+[29-Apr-2026 23:01:36 America/New_York] PHP Fatal error:  Uncaught Error: Class 'Reservas' not found in /home/eboiskqx/rentaoo.com/app/controllers/ReservaController.php:4
+Stack trace:
+#0 {main}
+  thrown in /home/eboiskqx/rentaoo.com/app/controllers/ReservaController.php on line 4
+[29-Apr-2026 23:02:48 America/New_York] PHP Fatal error:  Uncaught Error: Class 'Reservas' not found in /home/eboiskqx/rentaoo.com/app/controllers/ReservaController.php:4
+Stack trace:
+#0 {main}
+  thrown in /home/eboiskqx/rentaoo.com/app/controllers/ReservaController.php on line 4
+[05-May-2026 00:16:09 America/New_York] PHP Fatal error:  Uncaught Error: Call to a member function execute() on bool in /home/eboiskqx/rentaoo.com/app/controllers/ExportarExcelController.php:76
+Stack trace:
+#0 {main}
+  thrown in /home/eboiskqx/rentaoo.com/app/controllers/ExportarExcelController.php on line 76
+[05-May-2026 00:16:43 America/New_York] PHP Fatal error:  Uncaught Error: Call to a member function bind_param() on bool in /home/eboiskqx/rentaoo.com/app/controllers/ExportarExcelController.php:73
+Stack trace:
+#0 {main}
+  thrown in /home/eboiskqx/rentaoo.com/app/controllers/ExportarExcelController.php on line 73
+[05-May-2026 00:16:45 America/New_York] PHP Fatal error:  Uncaught Error: Call to a member function bind_param() on bool in /home/eboiskqx/rentaoo.com/app/controllers/ExportarExcelController.php:73
+Stack trace:
+#0 {main}
+  thrown in /home/eboiskqx/rentaoo.com/app/controllers/ExportarExcelController.php on line 73
+[05-May-2026 00:20:24 America/New_York] PHP Fatal error:  Uncaught Error: Call to a member function bind_param() on bool in /home/eboiskqx/rentaoo.com/app/controllers/ExportarExcelController.php:73
+Stack trace:
+#0 {main}
+  thrown in /home/eboiskqx/rentaoo.com/app/controllers/ExportarExcelController.php on line 73
+[05-May-2026 00:20:39 America/New_York] PHP Fatal error:  Uncaught Error: Call to a member function execute() on bool in /home/eboiskqx/rentaoo.com/app/controllers/ExportarExcelController.php:76
+Stack trace:
+#0 {main}
+  thrown in /home/eboiskqx/rentaoo.com/app/controllers/ExportarExcelController.php on line 76
+[05-May-2026 00:22:38 America/New_York] PHP Fatal error:  Uncaught Error: Call to a member function bind_param() on bool in /home/eboiskqx/rentaoo.com/app/controllers/ExportarExcelController.php:73
+Stack trace:
+#0 {main}
+  thrown in /home/eboiskqx/rentaoo.com/app/controllers/ExportarExcelController.php on line 73
+[05-May-2026 00:22:39 America/New_York] PHP Fatal error:  Uncaught Error: Call to a member function bind_param() on bool in /home/eboiskqx/rentaoo.com/app/controllers/ExportarExcelController.php:73
+Stack trace:
+#0 {main}
+  thrown in /home/eboiskqx/rentaoo.com/app/controllers/ExportarExcelController.php on line 73
+[05-May-2026 00:22:44 America/New_York] PHP Fatal error:  Uncaught Error: Call to a member function bind_param() on bool in /home/eboiskqx/rentaoo.com/app/controllers/ExportarExcelController.php:73
+Stack trace:
+#0 {main}
+  thrown in /home/eboiskqx/rentaoo.com/app/controllers/ExportarExcelController.php on line 73
+[05-May-2026 00:22:47 America/New_York] PHP Fatal error:  Uncaught Error: Call to a member function bind_param() on bool in /home/eboiskqx/rentaoo.com/app/controllers/ExportarExcelController.php:73
+Stack trace:
+#0 {main}
+  thrown in /home/eboiskqx/rentaoo.com/app/controllers/ExportarExcelController.php on line 73
+[05-May-2026 00:22:48 America/New_York] PHP Fatal error:  Uncaught Error: Call to a member function bind_param() on bool in /home/eboiskqx/rentaoo.com/app/controllers/ExportarExcelController.php:73
+Stack trace:
+#0 {main}
+  thrown in /home/eboiskqx/rentaoo.com/app/controllers/ExportarExcelController.php on line 73
+[05-May-2026 00:22:53 America/New_York] PHP Fatal error:  Uncaught Error: Call to a member function bind_param() on bool in /home/eboiskqx/rentaoo.com/app/controllers/ExportarExcelController.php:73
+Stack trace:
+#0 {main}
+  thrown in /home/eboiskqx/rentaoo.com/app/controllers/ExportarExcelController.php on line 73
+[05-May-2026 00:22:59 America/New_York] PHP Fatal error:  Uncaught Error: Call to a member function bind_param() on bool in /home/eboiskqx/rentaoo.com/app/controllers/ExportarExcelController.php:73
+Stack trace:
+#0 {main}
+  thrown in /home/eboiskqx/rentaoo.com/app/controllers/ExportarExcelController.php on line 73
+[05-May-2026 00:23:00 America/New_York] PHP Fatal error:  Uncaught Error: Call to a member function bind_param() on bool in /home/eboiskqx/rentaoo.com/app/controllers/ExportarExcelController.php:73
+Stack trace:
+#0 {main}
+  thrown in /home/eboiskqx/rentaoo.com/app/controllers/ExportarExcelController.php on line 73
+[05-May-2026 00:24:38 America/New_York] PHP Fatal error:  Uncaught Error: Call to a member function execute() on bool in /home/eboiskqx/rentaoo.com/app/controllers/ExportarExcelController.php:74
+Stack trace:
+#0 {main}
+  thrown in /home/eboiskqx/rentaoo.com/app/controllers/ExportarExcelController.php on line 74
+[05-May-2026 00:24:39 America/New_York] PHP Fatal error:  Uncaught Error: Call to a member function execute() on bool in /home/eboiskqx/rentaoo.com/app/controllers/ExportarExcelController.php:74
+Stack trace:
+#0 {main}
+  thrown in /home/eboiskqx/rentaoo.com/app/controllers/ExportarExcelController.php on line 74
+[05-May-2026 00:24:44 America/New_York] PHP Fatal error:  Uncaught Error: Call to a member function execute() on bool in /home/eboiskqx/rentaoo.com/app/controllers/ExportarExcelController.php:74
+Stack trace:
+#0 {main}
+  thrown in /home/eboiskqx/rentaoo.com/app/controllers/ExportarExcelController.php on line 74
+[05-May-2026 00:25:11 America/New_York] PHP Fatal error:  Uncaught Error: Call to a member function execute() on bool in /home/eboiskqx/rentaoo.com/app/controllers/ExportarExcelController.php:74
+Stack trace:
+#0 {main}
+  thrown in /home/eboiskqx/rentaoo.com/app/controllers/ExportarExcelController.php on line 74
+[05-May-2026 00:25:11 America/New_York] PHP Fatal error:  Uncaught Error: Call to a member function execute() on bool in /home/eboiskqx/rentaoo.com/app/controllers/ExportarExcelController.php:74
+Stack trace:
+#0 {main}
+  thrown in /home/eboiskqx/rentaoo.com/app/controllers/ExportarExcelController.php on line 74
+[05-May-2026 00:25:16 America/New_York] PHP Fatal error:  Uncaught Error: Call to a member function execute() on bool in /home/eboiskqx/rentaoo.com/app/controllers/ExportarExcelController.php:74
+Stack trace:
+#0 {main}
+  thrown in /home/eboiskqx/rentaoo.com/app/controllers/ExportarExcelController.php on line 74
+[05-May-2026 00:25:17 America/New_York] PHP Fatal error:  Uncaught Error: Call to a member function execute() on bool in /home/eboiskqx/rentaoo.com/app/controllers/ExportarExcelController.php:74
+Stack trace:
+#0 {main}
+  thrown in /home/eboiskqx/rentaoo.com/app/controllers/ExportarExcelController.php on line 74
+[05-May-2026 00:27:56 America/New_York] PHP Fatal error:  Uncaught Error: Call to a member function execute() on bool in /home/eboiskqx/rentaoo.com/app/controllers/ExportarExcelController.php:75
+Stack trace:
+#0 {main}
+  thrown in /home/eboiskqx/rentaoo.com/app/controllers/ExportarExcelController.php on line 75
+[05-May-2026 00:27:58 America/New_York] PHP Fatal error:  Uncaught Error: Call to a member function execute() on bool in /home/eboiskqx/rentaoo.com/app/controllers/ExportarExcelController.php:75
+Stack trace:
+#0 {main}
+  thrown in /home/eboiskqx/rentaoo.com/app/controllers/ExportarExcelController.php on line 75
+[05-May-2026 00:29:45 America/New_York] PHP Fatal error:  Uncaught Error: Call to a member function execute() on bool in /home/eboiskqx/rentaoo.com/app/controllers/ExportarExcelController.php:75
+Stack trace:
+#0 {main}
+  thrown in /home/eboiskqx/rentaoo.com/app/controllers/ExportarExcelController.php on line 75
+[05-May-2026 00:29:55 America/New_York] PHP Fatal error:  Uncaught Error: Call to a member function bind_param() on bool in /home/eboiskqx/rentaoo.com/app/controllers/ExportarExcelController.php:72
+Stack trace:
+#0 {main}
+  thrown in /home/eboiskqx/rentaoo.com/app/controllers/ExportarExcelController.php on line 72
+[05-May-2026 11:35:21 America/New_York] PHP Fatal error:  Uncaught Error: Call to a member function execute() on bool in /home/eboiskqx/rentaoo.com/app/controllers/ExportarExcelController.php:554
+Stack trace:
+#0 {main}
+  thrown in /home/eboiskqx/rentaoo.com/app/controllers/ExportarExcelController.php on line 554
+[05-May-2026 11:35:30 America/New_York] PHP Fatal error:  Uncaught Error: Call to a member function execute() on bool in /home/eboiskqx/rentaoo.com/app/controllers/ExportarExcelController.php:554
+Stack trace:
+#0 {main}
+  thrown in /home/eboiskqx/rentaoo.com/app/controllers/ExportarExcelController.php on line 554
+[05-May-2026 11:35:30 America/New_York] PHP Fatal error:  Uncaught Error: Call to a member function execute() on bool in /home/eboiskqx/rentaoo.com/app/controllers/ExportarExcelController.php:554
+Stack trace:
+#0 {main}
+  thrown in /home/eboiskqx/rentaoo.com/app/controllers/ExportarExcelController.php on line 554
+[07-May-2026 00:04:58 America/New_York] PHP Fatal error:  Uncaught Error: Call to undefined method Clientes::cliente_tiene_reservas() in /home/eboiskqx/rentaoo.com/app/controllers/clientecontroller.php:118
+Stack trace:
+#0 {main}
+  thrown in /home/eboiskqx/rentaoo.com/app/controllers/clientecontroller.php on line 118
+[11-May-2026 22:37:24 America/New_York] PHP Warning:  require_once(/home/eboiskqx/rentaoo.com/app/models/../config/Database.php): failed to open stream: No such file or directory in /home/eboiskqx/rentaoo.com/app/models/BeneficiosArrendador.php on line 3
+[11-May-2026 22:37:24 America/New_York] PHP Fatal error:  require_once(): Failed opening required '/home/eboiskqx/rentaoo.com/app/models/../config/Database.php' (include_path='.:/opt/cpanel/ea-php74/root/usr/share/pear') in /home/eboiskqx/rentaoo.com/app/models/BeneficiosArrendador.php on line 3
+[11-May-2026 22:37:24 America/New_York] PHP Warning:  require_once(/home/eboiskqx/rentaoo.com/app/models/../config/Database.php): failed to open stream: No such file or directory in /home/eboiskqx/rentaoo.com/app/models/BeneficiosArrendador.php on line 3
+[11-May-2026 22:37:24 America/New_York] PHP Fatal error:  require_once(): Failed opening required '/home/eboiskqx/rentaoo.com/app/models/../config/Database.php' (include_path='.:/opt/cpanel/ea-php74/root/usr/share/pear') in /home/eboiskqx/rentaoo.com/app/models/BeneficiosArrendador.php on line 3
+[11-May-2026 22:38:27 America/New_York] PHP Warning:  require_once(/home/eboiskqx/rentaoo.com/app/models/../config/Database.php): failed to open stream: No such file or directory in /home/eboiskqx/rentaoo.com/app/models/BeneficiosArrendador.php on line 3
+[11-May-2026 22:38:27 America/New_York] PHP Fatal error:  require_once(): Failed opening required '/home/eboiskqx/rentaoo.com/app/models/../config/Database.php' (include_path='.:/opt/cpanel/ea-php74/root/usr/share/pear') in /home/eboiskqx/rentaoo.com/app/models/BeneficiosArrendador.php on line 3
+[11-May-2026 22:40:52 America/New_York] PHP Warning:  require_once(/home/eboiskqx/rentaoo.com/app/models/../config/Database.php): failed to open stream: No such file or directory in /home/eboiskqx/rentaoo.com/app/models/BeneficiosArrendador.php on line 3
+[11-May-2026 22:40:52 America/New_York] PHP Fatal error:  require_once(): Failed opening required '/home/eboiskqx/rentaoo.com/app/models/../config/Database.php' (include_path='.:/opt/cpanel/ea-php74/root/usr/share/pear') in /home/eboiskqx/rentaoo.com/app/models/BeneficiosArrendador.php on line 3
+[11-May-2026 22:40:54 America/New_York] PHP Warning:  require_once(/home/eboiskqx/rentaoo.com/app/models/../config/Database.php): failed to open stream: No such file or directory in /home/eboiskqx/rentaoo.com/app/models/BeneficiosArrendador.php on line 3
+[11-May-2026 22:40:54 America/New_York] PHP Fatal error:  require_once(): Failed opening required '/home/eboiskqx/rentaoo.com/app/models/../config/Database.php' (include_path='.:/opt/cpanel/ea-php74/root/usr/share/pear') in /home/eboiskqx/rentaoo.com/app/models/BeneficiosArrendador.php on line 3
+[11-May-2026 22:40:54 America/New_York] PHP Warning:  require_once(/home/eboiskqx/rentaoo.com/app/models/../config/Database.php): failed to open stream: No such file or directory in /home/eboiskqx/rentaoo.com/app/models/BeneficiosArrendador.php on line 3
+[11-May-2026 22:40:54 America/New_York] PHP Fatal error:  require_once(): Failed opening required '/home/eboiskqx/rentaoo.com/app/models/../config/Database.php' (include_path='.:/opt/cpanel/ea-php74/root/usr/share/pear') in /home/eboiskqx/rentaoo.com/app/models/BeneficiosArrendador.php on line 3
+[11-May-2026 22:41:03 America/New_York] PHP Warning:  require_once(/home/eboiskqx/rentaoo.com/app/models/../config/Database.php): failed to open stream: No such file or directory in /home/eboiskqx/rentaoo.com/app/models/BeneficiosArrendador.php on line 3
+[11-May-2026 22:41:03 America/New_York] PHP Fatal error:  require_once(): Failed opening required '/home/eboiskqx/rentaoo.com/app/models/../config/Database.php' (include_path='.:/opt/cpanel/ea-php74/root/usr/share/pear') in /home/eboiskqx/rentaoo.com/app/models/BeneficiosArrendador.php on line 3
+[11-May-2026 22:41:15 America/New_York] PHP Warning:  require_once(/home/eboiskqx/rentaoo.com/app/models/../config/Database.php): failed to open stream: No such file or directory in /home/eboiskqx/rentaoo.com/app/models/BeneficiosArrendador.php on line 3
+[11-May-2026 22:41:15 America/New_York] PHP Fatal error:  require_once(): Failed opening required '/home/eboiskqx/rentaoo.com/app/models/../config/Database.php' (include_path='.:/opt/cpanel/ea-php74/root/usr/share/pear') in /home/eboiskqx/rentaoo.com/app/models/BeneficiosArrendador.php on line 3
+[11-May-2026 22:45:23 America/New_York] PHP Warning:  require_once(/home/eboiskqx/rentaoo.com/app/models/../config/Database.php): failed to open stream: No such file or directory in /home/eboiskqx/rentaoo.com/app/models/BeneficiosArrendador.php on line 3
+[11-May-2026 22:45:23 America/New_York] PHP Fatal error:  require_once(): Failed opening required '/home/eboiskqx/rentaoo.com/app/models/../config/Database.php' (include_path='.:/opt/cpanel/ea-php74/root/usr/share/pear') in /home/eboiskqx/rentaoo.com/app/models/BeneficiosArrendador.php on line 3
+[11-May-2026 22:45:23 America/New_York] PHP Warning:  require_once(/home/eboiskqx/rentaoo.com/app/models/../config/Database.php): failed to open stream: No such file or directory in /home/eboiskqx/rentaoo.com/app/models/BeneficiosArrendador.php on line 3
+[11-May-2026 22:45:23 America/New_York] PHP Fatal error:  require_once(): Failed opening required '/home/eboiskqx/rentaoo.com/app/models/../config/Database.php' (include_path='.:/opt/cpanel/ea-php74/root/usr/share/pear') in /home/eboiskqx/rentaoo.com/app/models/BeneficiosArrendador.php on line 3
+[11-May-2026 22:46:04 America/New_York] PHP Warning:  require_once(/home/eboiskqx/rentaoo.com/app/models/../config/Database.php): failed to open stream: No such file or directory in /home/eboiskqx/rentaoo.com/app/models/BeneficiosArrendador.php on line 3
+[11-May-2026 22:46:04 America/New_York] PHP Fatal error:  require_once(): Failed opening required '/home/eboiskqx/rentaoo.com/app/models/../config/Database.php' (include_path='.:/opt/cpanel/ea-php74/root/usr/share/pear') in /home/eboiskqx/rentaoo.com/app/models/BeneficiosArrendador.php on line 3
+[11-May-2026 22:46:04 America/New_York] PHP Warning:  require_once(/home/eboiskqx/rentaoo.com/app/models/../config/Database.php): failed to open stream: No such file or directory in /home/eboiskqx/rentaoo.com/app/models/BeneficiosArrendador.php on line 3
+[11-May-2026 22:46:04 America/New_York] PHP Fatal error:  require_once(): Failed opening required '/home/eboiskqx/rentaoo.com/app/models/../config/Database.php' (include_path='.:/opt/cpanel/ea-php74/root/usr/share/pear') in /home/eboiskqx/rentaoo.com/app/models/BeneficiosArrendador.php on line 3
+[11-May-2026 22:46:17 America/New_York] PHP Warning:  require_once(/home/eboiskqx/rentaoo.com/app/models/../config/Database.php): failed to open stream: No such file or directory in /home/eboiskqx/rentaoo.com/app/models/BeneficiosArrendador.php on line 3
+[11-May-2026 22:46:17 America/New_York] PHP Fatal error:  require_once(): Failed opening required '/home/eboiskqx/rentaoo.com/app/models/../config/Database.php' (include_path='.:/opt/cpanel/ea-php74/root/usr/share/pear') in /home/eboiskqx/rentaoo.com/app/models/BeneficiosArrendador.php on line 3
+[11-May-2026 22:47:25 America/New_York] PHP Warning:  require_once(/home/eboiskqx/rentaoo.com/app/models/../config/Database.php): failed to open stream: No such file or directory in /home/eboiskqx/rentaoo.com/app/models/BeneficiosArrendador.php on line 3
+[11-May-2026 22:47:25 America/New_York] PHP Fatal error:  require_once(): Failed opening required '/home/eboiskqx/rentaoo.com/app/models/../config/Database.php' (include_path='.:/opt/cpanel/ea-php74/root/usr/share/pear') in /home/eboiskqx/rentaoo.com/app/models/BeneficiosArrendador.php on line 3
+[13-May-2026 00:35:37 America/New_York] PHP Fatal error:  Uncaught Error: Call to undefined method Clientes::cliente_tiene_reservas() in /home/eboiskqx/rentaoo.com/app/controllers/clientecontroller.php:118
+Stack trace:
+#0 {main}
+  thrown in /home/eboiskqx/rentaoo.com/app/controllers/clientecontroller.php on line 118
+[13-May-2026 01:59:29 America/New_York] PHP Fatal error:  Uncaught Error: Call to a member function listarEmpresasActivas() on null in /home/eboiskqx/rentaoo.com/app/controllers/BeneficiosArrendadorController.php:49
+Stack trace:
+#0 {main}
+  thrown in /home/eboiskqx/rentaoo.com/app/controllers/BeneficiosArrendadorController.php on line 49
+[13-May-2026 01:59:46 America/New_York] PHP Fatal error:  Uncaught Error: Call to a member function listarEmpresasActivas() on null in /home/eboiskqx/rentaoo.com/app/controllers/BeneficiosArrendadorController.php:49
+Stack trace:
+#0 {main}
+  thrown in /home/eboiskqx/rentaoo.com/app/controllers/BeneficiosArrendadorController.php on line 49
+[13-May-2026 01:59:46 America/New_York] PHP Fatal error:  Uncaught Error: Call to a member function listar() on null in /home/eboiskqx/rentaoo.com/app/controllers/BeneficiosArrendadorController.php:40
+Stack trace:
+#0 {main}
+  thrown in /home/eboiskqx/rentaoo.com/app/controllers/BeneficiosArrendadorController.php on line 40
+[13-May-2026 02:00:21 America/New_York] PHP Fatal error:  Uncaught Error: Call to a member function listarEmpresasActivas() on null in /home/eboiskqx/rentaoo.com/app/controllers/BeneficiosArrendadorController.php:49
+Stack trace:
+#0 {main}
+  thrown in /home/eboiskqx/rentaoo.com/app/controllers/BeneficiosArrendadorController.php on line 49
+[13-May-2026 02:02:47 America/New_York] PHP Fatal error:  Uncaught Error: Call to a member function listarEmpresasActivas() on null in /home/eboiskqx/rentaoo.com/app/controllers/BeneficiosArrendadorController.php:49
+Stack trace:
+#0 {main}
+  thrown in /home/eboiskqx/rentaoo.com/app/controllers/BeneficiosArrendadorController.php on line 49
+[13-May-2026 02:02:47 America/New_York] PHP Fatal error:  Uncaught Error: Call to a member function listar() on null in /home/eboiskqx/rentaoo.com/app/controllers/BeneficiosArrendadorController.php:40
+Stack trace:
+#0 {main}
+  thrown in /home/eboiskqx/rentaoo.com/app/controllers/BeneficiosArrendadorController.php on line 40
+[13-May-2026 02:02:56 America/New_York] PHP Fatal error:  Uncaught Error: Call to a member function listarEmpresasActivas() on null in /home/eboiskqx/rentaoo.com/app/controllers/BeneficiosArrendadorController.php:49
+Stack trace:
+#0 {main}
+  thrown in /home/eboiskqx/rentaoo.com/app/controllers/BeneficiosArrendadorController.php on line 49
+[13-May-2026 02:02:56 America/New_York] PHP Fatal error:  Uncaught Error: Call to a member function listar() on null in /home/eboiskqx/rentaoo.com/app/controllers/BeneficiosArrendadorController.php:40
+Stack trace:
+#0 {main}
+  thrown in /home/eboiskqx/rentaoo.com/app/controllers/BeneficiosArrendadorController.php on line 40
+[13-May-2026 02:03:02 America/New_York] PHP Fatal error:  Uncaught Error: Call to a member function listar() on null in /home/eboiskqx/rentaoo.com/app/controllers/BeneficiosArrendadorController.php:40
+Stack trace:
+#0 {main}
+  thrown in /home/eboiskqx/rentaoo.com/app/controllers/BeneficiosArrendadorController.php on line 40
+[13-May-2026 02:03:02 America/New_York] PHP Fatal error:  Uncaught Error: Call to a member function listarEmpresasActivas() on null in /home/eboiskqx/rentaoo.com/app/controllers/BeneficiosArrendadorController.php:49
+Stack trace:
+#0 {main}
+  thrown in /home/eboiskqx/rentaoo.com/app/controllers/BeneficiosArrendadorController.php on line 49
+[13-May-2026 02:03:09 America/New_York] PHP Fatal error:  Uncaught Error: Call to a member function listar() on null in /home/eboiskqx/rentaoo.com/app/controllers/BeneficiosArrendadorController.php:40
+Stack trace:
+#0 {main}
+  thrown in /home/eboiskqx/rentaoo.com/app/controllers/BeneficiosArrendadorController.php on line 40
+[13-May-2026 02:03:09 America/New_York] PHP Fatal error:  Uncaught Error: Call to a member function listarEmpresasActivas() on null in /home/eboiskqx/rentaoo.com/app/controllers/BeneficiosArrendadorController.php:49
+Stack trace:
+#0 {main}
+  thrown in /home/eboiskqx/rentaoo.com/app/controllers/BeneficiosArrendadorController.php on line 49
+[13-May-2026 02:03:39 America/New_York] PHP Fatal error:  Uncaught Error: Call to a member function listarEmpresasActivas() on null in /home/eboiskqx/rentaoo.com/app/controllers/BeneficiosArrendadorController.php:49
+Stack trace:
+#0 {main}
+  thrown in /home/eboiskqx/rentaoo.com/app/controllers/BeneficiosArrendadorController.php on line 49

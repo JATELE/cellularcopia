@@ -5,117 +5,132 @@ $objeto = new Clientes();
 
 $accion = $_GET['accion'] ?? $_POST['accion'] ?? '';
 
-function subirImagen($inputName, $rutaDestino)
-{
-    if (!empty($_FILES[$inputName]['name'])) {
-        $permitidos = ['image/jpeg', 'image/png', 'image/webp'];
-        $tipo = $_FILES[$inputName]['type'];
-
-        if (!in_array($tipo, $permitidos)) {
-            die("Formato no permitido");
-        }
-
-        $extension = pathinfo($_FILES[$inputName]['name'], PATHINFO_EXTENSION);
-        $nombreUnico = time() . "_" . uniqid() . "." . $extension;
-
-        if (move_uploaded_file($_FILES[$inputName]['tmp_name'], $rutaDestino . $nombreUnico)) {
-            return $nombreUnico;
-        }
-
-        return null;
-    }
-
-    return null;
-}
-
 switch ($accion) {
 
     case 'registrar':
 
         $dni = trim($_POST['dni'] ?? '');
         $nombres = trim($_POST['nombres'] ?? '');
-        $direccion_actual = $_POST['direccion_actual'] ?? '';
+        $direccion_actual = trim($_POST['direccion_actual'] ?? '');
         $edad = $_POST['edad'] ?? null;
-        $numero_whatsapp = $_POST['numero_whatsapp'] ?? '';
+        $numero_whatsapp = trim($_POST['numero_whatsapp'] ?? '');
         $email = trim($_POST['email'] ?? '');
-        $licencia_numero = $_POST['licencia_numero'] ?? '';
+        $estado = $_POST['estado'] ?? 'ACTIVO';
 
-        if ($objeto->existeCorreo($email)) {
-            header("Location: /app/views/panel_clientes_registrar.php?error=correo");
+        if ($dni === '' || $nombres === '') {
+            header("Location: ../views/panel_clientes_registrar.php?error=campos");
             exit();
         }
 
         if ($objeto->existeDni($dni)) {
-            header("Location: /app/views/panel_clientes_registrar.php?error=dni");
+            header("Location: ../views/panel_clientes_registrar.php?error=dni");
             exit();
         }
 
-        $rutaDestino = __DIR__ . "/../../uploads/clientes/";
-
-        if (!file_exists($rutaDestino)) {
-            mkdir($rutaDestino, 0777, true);
-        }
-
-        $dni_foto_frontal = subirImagen('dni_foto_frontal', $rutaDestino);
-        $dni_foto_posterior = subirImagen('dni_foto_posterior', $rutaDestino);
-        $licencia_foto_frontal = subirImagen('licencia_foto_frontal', $rutaDestino);
-        $licencia_foto_posterior = subirImagen('licencia_foto_posterior', $rutaDestino);
-
-        if (
-            $objeto->registrar_cliente_completo(
-                $dni,
-                $nombres,
-                $direccion_actual,
-                $edad,
-                $numero_whatsapp,
-                $email,
-                $dni_foto_frontal,
-                $dni_foto_posterior,
-                $licencia_numero,
-                $licencia_foto_frontal,
-                $licencia_foto_posterior
-            )
-        ) {
-            header("Location: /app/views/panel_clientes_registrar.php?ok=1");
-            exit();
-        } else {
-            echo "error";
+        if ($email !== '' && $objeto->existeCorreo($email)) {
+            header("Location: ../views/panel_clientes_registrar.php?error=correo");
             exit();
         }
+
+        $registrado = $objeto->registrar_cliente(
+            $dni,
+            $nombres,
+            $direccion_actual,
+            $edad,
+            $numero_whatsapp,
+            $email,
+            $estado
+        );
+
+        if ($registrado) {
+            header("Location: ../views/panel_clientes_registrar.php?ok=1");
+            exit();
+        }
+
+        header("Location: ../views/panel_clientes_registrar.php?error=registro");
+        exit();
 
     case 'listar':
 
         $resultado = $objeto->listar_clientes();
         $datos = [];
 
-        while ($fila = $resultado->fetch_assoc()) {
-            $datos[] = $fila;
+        if ($resultado) {
+            while ($fila = $resultado->fetch_assoc()) {
+                $datos[] = $fila;
+            }
         }
 
         header('Content-Type: application/json; charset=utf-8');
-        echo json_encode($datos);
+        echo json_encode($datos, JSON_UNESCAPED_UNICODE);
         exit();
 
     case 'consultar':
 
-        $id = $_GET['id'] ?? 0;
+        $id = $_GET['id'] ?? $_POST['id'] ?? 0;
         $resultado = $objeto->consultar_cliente($id);
 
         $datos = [];
 
-        while ($fila = $resultado->fetch_assoc()) {
-            $datos[] = $fila;
+        if ($resultado) {
+            while ($fila = $resultado->fetch_assoc()) {
+                $datos[] = $fila;
+            }
         }
 
         header('Content-Type: application/json; charset=utf-8');
-        echo json_encode($datos);
+        echo json_encode($datos, JSON_UNESCAPED_UNICODE);
+        exit();
+
+    case 'editar':
+
+        $id = $_POST['id'] ?? 0;
+        $dni = trim($_POST['dni'] ?? '');
+        $nombres = trim($_POST['nombres'] ?? '');
+        $direccion_actual = trim($_POST['direccion_actual'] ?? '');
+        $edad = $_POST['edad'] ?? null;
+        $numero_whatsapp = trim($_POST['numero_whatsapp'] ?? '');
+        $email = trim($_POST['email'] ?? '');
+        $estado = $_POST['estado'] ?? 'ACTIVO';
+
+        if ((int)$id <= 0 || $dni === '' || $nombres === '') {
+            echo "campos";
+            exit();
+        }
+
+        if ($objeto->existeDniEnOtro($dni, $id)) {
+            echo "dni";
+            exit();
+        }
+
+        if ($email !== '' && $objeto->existeCorreoEnOtro($email, $id)) {
+            echo "correo";
+            exit();
+        }
+
+        echo $objeto->editar_cliente(
+            $id,
+            $dni,
+            $nombres,
+            $direccion_actual,
+            $edad,
+            $numero_whatsapp,
+            $email,
+            $estado
+        ) ? "ok" : "error";
+
         exit();
 
     case 'eliminar':
 
         $id = $_POST['id'] ?? 0;
 
-        if ($objeto->cliente_tiene_reservas($id)) {
+        if ((int)$id <= 0) {
+            echo "error";
+            exit();
+        }
+
+        if ($objeto->cliente_tiene_ventas($id) || $objeto->cliente_tiene_servicios($id)) {
             echo "relacion";
             exit();
         }
@@ -123,58 +138,20 @@ switch ($accion) {
         echo $objeto->eliminar_cliente($id) ? "ok" : "error";
         exit();
 
-    case 'editar':
-
-        $id = $_POST['id'] ?? 0;
-        $nombres = $_POST['nombres'] ?? '';
-        $direccion_actual = $_POST['direccion_actual'] ?? '';
-        $edad = $_POST['edad'] ?? null;
-        $numero_whatsapp = $_POST['numero_whatsapp'] ?? '';
-        $email = trim($_POST['email'] ?? '');
-        $licencia_numero = $_POST['licencia_numero'] ?? '';
-        $estado = $_POST['estado'] ?? 'ACTIVO';
-
-        if ($objeto->existeCorreoEnOtro($email, $id)) {
-            echo "correo";
-            exit();
-        }
-
-        $rutaDestino = __DIR__ . "/../../uploads/clientes/";
-
-        if (!file_exists($rutaDestino)) {
-            mkdir($rutaDestino, 0777, true);
-        }
-
-        $dni_foto_frontal = subirImagen('dni_foto_frontal', $rutaDestino);
-        $dni_foto_posterior = subirImagen('dni_foto_posterior', $rutaDestino);
-        $licencia_foto_frontal = subirImagen('licencia_foto_frontal', $rutaDestino);
-        $licencia_foto_posterior = subirImagen('licencia_foto_posterior', $rutaDestino);
-
-        echo $objeto->editar_cliente_completo(
-            $id,
-            $nombres,
-            $direccion_actual,
-            $edad,
-            $numero_whatsapp,
-            $email,
-            $licencia_numero,
-            $estado,
-            $dni_foto_frontal,
-            $dni_foto_posterior,
-            $licencia_foto_frontal,
-            $licencia_foto_posterior
-        ) ? "ok" : "error";
-        exit();
-
     case 'cambiar_estado':
 
         $id = $_POST['id'] ?? 0;
         $estado = $_POST['estado'] ?? 'ACTIVO';
 
+        if ((int)$id <= 0) {
+            echo "error";
+            exit();
+        }
+
         echo $objeto->cambiar_estado_cliente($id, $estado) ? "ok" : "error";
         exit();
 
     default:
-        echo "Acci®Æn no v®¢lida";
+        echo "Acci√≥n no v√°lida";
         exit();
 }

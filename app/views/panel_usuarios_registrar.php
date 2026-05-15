@@ -20,7 +20,7 @@ $roles = $um->listar_roles();
   <title>Registrar Usuarios</title>
 
   <meta content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" name="viewport" />
-
+  <link rel="stylesheet" href="assets/css/dashboard-tech.css?v=1">
   <?php include_once("default/links-head.php") ?>
 </head>
 

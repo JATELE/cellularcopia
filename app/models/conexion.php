@@ -12,7 +12,7 @@ class Conexion {
         $this->servidor = "localhost";
         $this->user = "root";
         $this->clave = "";
-        $this->database = "rentaoo";
+        $this->database = "tecno";
     }
 
     public function __destruct(){ }

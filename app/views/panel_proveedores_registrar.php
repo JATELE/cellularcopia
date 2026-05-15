@@ -13,8 +13,9 @@ $privilegios_usuario = $_SESSION["usuario_sesion"]["id_rol"];
 <head>
   <meta charset="utf-8" />
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-  <title>Registro de Tienda</title>
+  <title>Registro de proveedores</title>
   <meta content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" name="viewport" />
+  <link rel="stylesheet" href="assets/css/dashboard-tech.css?v=1">
   <?php include_once("default/links-head.php") ?>
 </head>
 
@@ -24,10 +25,10 @@ $privilegios_usuario = $_SESSION["usuario_sesion"]["id_rol"];
 
     <div class="content-wrapper">
       <section class="content-header">
-        <h1> Registro de Tienda <small>Control panel</small> </h1>
+        <h1>Registro de Proveedor <small>Control panel</small></h1>
         <ol class="breadcrumb">
           <li><a href="dashboard.php"><i class="fa fa-dashboard"></i> Home</a></li>
-          <li class="active">Registro Tienda</li>
+          <li class="active">Registro Proveedor</li>
         </ol>
       </section>
 
@@ -38,35 +39,29 @@ $privilegios_usuario = $_SESSION["usuario_sesion"]["id_rol"];
 
             <div class="box box-primary">
               <div class="box-header with-border">
-                <h3 class="box-title">Datos de la Tienda</h3>
+                <h3 class="box-title">Datos del Proveedor</h3>
               </div>
 
-              <form action="../controllers/TiendaController.php?accion=registrar" method="POST">
+              <form action="../controllers/ProveedorController.php?accion=registrar" method="POST">
 
                 <div class="box-body">
 
                   <div class="row">
                     <div class="col-md-6">
                       <div class="form-group">
-                        <label>Nombre de la tienda *</label>
-                        <input type="text" class="form-control" name="nombre_tienda" required maxlength="150"
-                          placeholder="Ej: CarRentbit Pucallpa Centro">
+                        <label>Nombre del proveedor *</label>
+                        <input type="text" class="form-control" name="nombre_proveedor" required maxlength="150"
+                          placeholder="Ej: Tecno Import Perú">
                       </div>
                     </div>
 
                     <div class="col-md-6">
                       <div class="form-group">
-                        <label>Ciudad *</label>
-                        <input type="text" class="form-control" name="ciudad" required maxlength="100"
-                          placeholder="Ej: Pucallpa">
+                        <label>RUC</label>
+                        <input type="text" class="form-control" name="ruc" maxlength="20"
+                          placeholder="Ej: 20600011122">
                       </div>
                     </div>
-                  </div>
-
-                  <div class="form-group">
-                    <label>Dirección *</label>
-                    <input type="text" class="form-control" name="direccion" required maxlength="200"
-                      placeholder="Ej: Jr. 7 de Junio 123">
                   </div>
 
                   <div class="row">
@@ -74,25 +69,39 @@ $privilegios_usuario = $_SESSION["usuario_sesion"]["id_rol"];
                       <div class="form-group">
                         <label>Teléfono</label>
                         <input type="text" class="form-control" name="telefono" maxlength="20"
-                          placeholder="Ej: 961234567">
+                          placeholder="Ej: 987654321">
                       </div>
                     </div>
 
                     <div class="col-md-4">
                       <div class="form-group">
-                        <label>RUC</label>
-                        <input type="text" class="form-control" name="ruc" maxlength="20"
-                          placeholder="Ej: 20123456789">
+                        <label>Email</label>
+                        <input type="email" class="form-control" name="email" maxlength="150"
+                          placeholder="proveedor@correo.com">
                       </div>
                     </div>
 
                     <div class="col-md-4">
                       <div class="form-group">
-                        <label>Google Maps (URL)</label>
-                        <input type="url" class="form-control" name="google_maps" maxlength="255"
-                          placeholder="https://maps.google.com/...">
+                        <label>Ciudad</label>
+                        <input type="text" class="form-control" name="ciudad" maxlength="100"
+                          placeholder="Ej: Lima">
                       </div>
                     </div>
+                  </div>
+
+                  <div class="form-group">
+                    <label>Dirección</label>
+                    <input type="text" class="form-control" name="direccion" maxlength="255"
+                      placeholder="Ej: Av. Grau 123">
+                  </div>
+
+                  <div class="form-group">
+                    <label>Estado</label>
+                    <select name="estado" class="form-control">
+                      <option value="ACTIVO" selected>ACTIVO</option>
+                      <option value="INACTIVO">INACTIVO</option>
+                    </select>
                   </div>
 
                   <p class="text-muted">(*) Campos obligatorios</p>
@@ -104,7 +113,7 @@ $privilegios_usuario = $_SESSION["usuario_sesion"]["id_rol"];
                     Limpiar
                   </button>
                   <button type="submit" class="btn btn-primary">
-                    <i class="fa fa-save"></i> Registrar Tienda
+                    <i class="fa fa-save"></i> Registrar Proveedor
                   </button>
                 </div>
 
@@ -129,18 +138,40 @@ $privilegios_usuario = $_SESSION["usuario_sesion"]["id_rol"];
       Swal.fire({
         icon: 'success',
         title: '¡Registrado!',
-        text: 'Tienda registrada correctamente',
+        text: 'Proveedor registrado correctamente',
         confirmButtonColor: '#3085d6'
       });
     </script>
   <?php endif; ?>
 
-  <?php if (isset($_GET['error'])): ?>
+  <?php if (isset($_GET['error']) && $_GET['error'] === 'campos'): ?>
+    <script>
+      Swal.fire({
+        icon: 'warning',
+        title: 'Campos incompletos',
+        text: 'El nombre del proveedor es obligatorio',
+        confirmButtonColor: '#3085d6'
+      });
+    </script>
+  <?php endif; ?>
+
+  <?php if (isset($_GET['error']) && $_GET['error'] === 'ruc'): ?>
+    <script>
+      Swal.fire({
+        icon: 'warning',
+        title: 'RUC duplicado',
+        text: 'Ya existe un proveedor registrado con ese RUC',
+        confirmButtonColor: '#3085d6'
+      });
+    </script>
+  <?php endif; ?>
+
+  <?php if (isset($_GET['error']) && $_GET['error'] === 'registro'): ?>
     <script>
       Swal.fire({
         icon: 'error',
         title: 'Error',
-        text: 'No se pudo registrar la tienda. Verifica los datos.',
+        text: 'No se pudo registrar el proveedor',
         confirmButtonColor: '#3085d6'
       });
     </script>

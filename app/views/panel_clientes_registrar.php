@@ -16,7 +16,7 @@ $privilegios_usuario = $_SESSION["usuario_sesion"]["id_rol"];
   <title>Registro de clientes</title>
 
   <meta content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" name="viewport" />
-
+  <link rel="stylesheet" href="assets/css/dashboard-tech.css?v=1">
   <?php include_once("default/links-head.php") ?>
 </head>
 
@@ -25,15 +25,15 @@ $privilegios_usuario = $_SESSION["usuario_sesion"]["id_rol"];
     <?php require_once("default/navigation.php") ?>
 
     <div class="content-wrapper">
-      
+
       <section class="content-header">
-        <h1> Registro de clientes <small>Control panel</small> </h1>
+        <h1>Registro de clientes <small>Control panel</small></h1>
         <ol class="breadcrumb">
           <li><a href="dashboard.php"><i class="fa fa-dashboard"></i> Home</a></li>
           <li class="active">Registro Clientes</li>
         </ol>
       </section>
-    
+
       <section class="content">
 
         <div class="row">
@@ -44,8 +44,7 @@ $privilegios_usuario = $_SESSION["usuario_sesion"]["id_rol"];
                 <h3 class="box-title">Datos del Cliente</h3>
               </div>
 
-              <form action="../controllers/clientecontroller.php?accion=registrar" method="POST"
-  enctype="multipart/form-data">
+              <form action="../controllers/ClienteController.php?accion=registrar" method="POST">
 
                 <div class="box-body">
 
@@ -74,7 +73,7 @@ $privilegios_usuario = $_SESSION["usuario_sesion"]["id_rol"];
                     <div class="col-md-4">
                       <div class="form-group">
                         <label>Edad</label>
-                        <input type="number" class="form-control" name="edad">
+                        <input type="number" class="form-control" name="edad" min="0">
                       </div>
                     </div>
 
@@ -93,49 +92,12 @@ $privilegios_usuario = $_SESSION["usuario_sesion"]["id_rol"];
                     </div>
                   </div>
 
-                  <hr>
-
-                  <h4><b>Licencia de Conducir</b></h4>
-
                   <div class="form-group">
-                    <label>Número de Licencia</label>
-                    <input type="text" class="form-control" name="licencia_numero">
-                  </div>
-
-                  <hr>
-
-                  <h4><b>Documentos (Imágenes)</b></h4>
-
-                  <div class="row">
-                    <div class="col-md-6">
-                      <div class="form-group">
-                        <label>DNI Frontal</label>
-                        <input type="file" class="form-control" name="dni_foto_frontal" accept="image/*">
-                      </div>
-                    </div>
-
-                    <div class="col-md-6">
-                      <div class="form-group">
-                        <label>DNI Posterior</label>
-                        <input type="file" class="form-control" name="dni_foto_posterior" accept="image/*">
-                      </div>
-                    </div>
-                  </div>
-
-                  <div class="row">
-                    <div class="col-md-6">
-                      <div class="form-group">
-                        <label>Licencia Frontal</label>
-                        <input type="file" class="form-control" name="licencia_foto_frontal" accept="image/*">
-                      </div>
-                    </div>
-
-                    <div class="col-md-6">
-                      <div class="form-group">
-                        <label>Licencia Posterior</label>
-                        <input type="file" class="form-control" name="licencia_foto_posterior" accept="image/*">
-                      </div>
-                    </div>
+                    <label>Estado</label>
+                    <select name="estado" class="form-control">
+                      <option value="ACTIVO" selected>ACTIVO</option>
+                      <option value="BLOQUEADO">BLOQUEADO</option>
+                    </select>
                   </div>
 
                 </div>
@@ -158,9 +120,10 @@ $privilegios_usuario = $_SESSION["usuario_sesion"]["id_rol"];
 
       </section>
     </div>
-  
+
     <?php require_once("default/footer.php"); ?>
-  </div> 
+  </div>
+
   <?php require_once("default/links-script.php"); ?>
   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
@@ -170,6 +133,50 @@ $privilegios_usuario = $_SESSION["usuario_sesion"]["id_rol"];
         icon: 'success',
         title: '¡Registrado!',
         text: 'Cliente registrado correctamente',
+        confirmButtonColor: '#3085d6'
+      });
+    </script>
+  <?php endif; ?>
+
+  <?php if (isset($_GET['error']) && $_GET['error'] === 'dni'): ?>
+    <script>
+      Swal.fire({
+        icon: 'warning',
+        title: 'DNI duplicado',
+        text: 'Ya existe un cliente registrado con ese DNI',
+        confirmButtonColor: '#3085d6'
+      });
+    </script>
+  <?php endif; ?>
+
+  <?php if (isset($_GET['error']) && $_GET['error'] === 'correo'): ?>
+    <script>
+      Swal.fire({
+        icon: 'warning',
+        title: 'Correo duplicado',
+        text: 'Ya existe un cliente registrado con ese correo',
+        confirmButtonColor: '#3085d6'
+      });
+    </script>
+  <?php endif; ?>
+
+  <?php if (isset($_GET['error']) && $_GET['error'] === 'campos'): ?>
+    <script>
+      Swal.fire({
+        icon: 'warning',
+        title: 'Campos incompletos',
+        text: 'El DNI y los nombres son obligatorios',
+        confirmButtonColor: '#3085d6'
+      });
+    </script>
+  <?php endif; ?>
+
+  <?php if (isset($_GET['error']) && $_GET['error'] === 'registro'): ?>
+    <script>
+      Swal.fire({
+        icon: 'error',
+        title: 'Error',
+        text: 'No se pudo registrar el cliente',
         confirmButtonColor: '#3085d6'
       });
     </script>

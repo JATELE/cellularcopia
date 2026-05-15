@@ -1,6 +1,7 @@
 let productosCache = [];
-const BASE_URL = "../controllers/ProductoController.php";
-const BASE_UPLOADS = "../../uploads/productos/";
+
+const BASE_URL_PRODUCTOS = "../controllers/ProductoController.php";
+const BASE_UPLOADS_PRODUCTOS = "../../uploads/productos/";
 
 $(document).ready(function () {
   cargarProductos();
@@ -16,37 +17,18 @@ $(document).on("keyup", "#buscador_producto", function () {
   }
 
   const filtrados = productosCache.filter(p => {
-    const nombre = String(p.nombre_producto ?? '').toLowerCase();
-    const tienda = String(p.nombre_tienda ?? '').toLowerCase();
-    const ciudadTienda = String(p.ciudad_tienda ?? '').toLowerCase();
-    const arrendador = String(((p.arrendador_nombres ?? '') + ' ' + (p.arrendador_apellidos ?? '')).trim()).toLowerCase();
-    const dniArrendador = String(p.dni_arrendador ?? '').toLowerCase();
-    const whatsappArrendador = String(p.whatsapp_arrendador ?? '').toLowerCase();
-
-    const marca = String(p.marca ?? '').toLowerCase();
-    const modelo = String(p.modelo ?? '').toLowerCase();
-    const placa = String(p.placa ?? '').toLowerCase();
-    const estado = String(p.estado ?? '').toLowerCase();
-    const color = String(p.color ?? '').toLowerCase();
-    const categoria = String(p.categoria ?? '').toLowerCase();
-    const pasajeros = String(p.pasajeros ?? '').toLowerCase();
-    const transmision = String(p.transmision ?? '').toLowerCase();
-
     return (
-      nombre.includes(q) ||
-      tienda.includes(q) ||
-      ciudadTienda.includes(q) ||
-      arrendador.includes(q) ||
-      dniArrendador.includes(q) ||
-      whatsappArrendador.includes(q) ||
-      marca.includes(q) ||
-      modelo.includes(q) ||
-      placa.includes(q) ||
-      estado.includes(q) ||
-      color.includes(q) ||
-      categoria.includes(q) ||
-      pasajeros.includes(q) ||
-      transmision.includes(q)
+      String(p.nombre_producto ?? "").toLowerCase().includes(q) ||
+      String(p.nombre_categoria ?? "").toLowerCase().includes(q) ||
+      String(p.nombre_proveedor ?? "").toLowerCase().includes(q) ||
+      String(p.marca ?? "").toLowerCase().includes(q) ||
+      String(p.modelo ?? "").toLowerCase().includes(q) ||
+      String(p.color ?? "").toLowerCase().includes(q) ||
+      String(p.almacenamiento ?? "").toLowerCase().includes(q) ||
+      String(p.ram ?? "").toLowerCase().includes(q) ||
+      String(p.imei ?? "").toLowerCase().includes(q) ||
+      String(p.stock ?? "").toLowerCase().includes(q) ||
+      String(p.estado ?? "").toLowerCase().includes(q)
     );
   });
 
@@ -63,32 +45,45 @@ $(document).on("click", "#btnLimpiarBusquedaProducto", function () {
 $(document).on("click", "#btnConfirmarEliminarProducto", function () {
   const id = $("#id_producto_eliminar").val();
 
-  $.post(BASE_URL + "?accion=eliminar", { id }, function (resp) {
-    if (resp.trim() === "ok") {
+  $.post(BASE_URL_PRODUCTOS + "?accion=eliminar", { id: id }, function (resp) {
+    resp = String(resp).trim();
+
+    if (resp === "ok") {
       $("#modalEliminarProducto").modal("hide");
 
       Swal.fire({
         icon: "success",
         title: "Eliminado",
         text: "Producto eliminado correctamente",
-        timer: 2000,
+        timer: 1800,
         showConfirmButton: false
       });
 
       cargarProductos();
-    } else {
-      Swal.fire({
-        icon: "error",
-        title: "Error",
-        text: "No se pudo eliminar el producto"
-      });
+      return;
     }
-  }).fail(function (xhr) {
-    console.log(xhr.responseText);
+
+    if (resp.includes("relacion")) {
+      Swal.fire({
+        icon: "warning",
+        title: "No se puede eliminar",
+        text: "Este producto tiene ventas o servicios relacionados."
+      });
+      return;
+    }
+
     Swal.fire({
       icon: "error",
       title: "Error",
-      text: "Falló la petición al eliminar"
+      text: resp.replace("error|", "") || "No se pudo eliminar el producto."
+    });
+  }).fail(function (xhr) {
+    console.log(xhr.responseText);
+
+    Swal.fire({
+      icon: "error",
+      title: "Error",
+      text: "Falló la petición al eliminar."
     });
   });
 });
@@ -104,9 +99,7 @@ $(document).on("change", "#imagen_editar", function () {
   const reader = new FileReader();
 
   reader.onload = function (e) {
-    $("#preview_nueva_imagen")
-      .attr("src", e.target.result)
-      .show();
+    $("#preview_nueva_imagen").attr("src", e.target.result).show();
   };
 
   reader.readAsDataURL(file);
@@ -115,19 +108,19 @@ $(document).on("change", "#imagen_editar", function () {
 $(document).on("click", "#btnGuardarEdicionProducto", function () {
   const formData = new FormData();
 
-  formData.append("id", $("#id_producto_editar").val());
-  formData.append("id_tienda", $("#id_tienda_editar").val());
+  formData.append("id_producto", $("#id_producto_editar").val());
+  formData.append("id_categoria", $("#id_categoria_editar").val());
+  formData.append("id_proveedor", $("#id_proveedor_editar").val());
   formData.append("nombre_producto", $("#nombre_producto_editar").val());
-  formData.append("modelo", $("#modelo_editar").val());
-  formData.append("anio", $("#anio_editar").val());
   formData.append("marca", $("#marca_editar").val());
-  formData.append("categoria", $("#categoria_editar").val());
-  formData.append("pasajeros", $("#pasajeros_editar").val());
-  formData.append("transmision", $("#transmision_editar").val());
+  formData.append("modelo", $("#modelo_editar").val());
   formData.append("color", $("#color_editar").val());
-  formData.append("placa", $("#placa_editar").val());
-  formData.append("precio_dia", $("#precio_dia_editar").val());
-  formData.append("precio_hora", $("#precio_hora_editar").val());
+  formData.append("almacenamiento", $("#almacenamiento_editar").val());
+  formData.append("ram", $("#ram_editar").val());
+  formData.append("imei", $("#imei_editar").val());
+  formData.append("precio_compra", $("#precio_compra_editar").val());
+  formData.append("precio_venta", $("#precio_venta_editar").val());
+  formData.append("stock", $("#stock_editar").val());
   formData.append("estado", $("#estado_editar").val());
   formData.append("imagen_actual", $("#imagen_actual_editar").val());
 
@@ -138,63 +131,69 @@ $(document).on("click", "#btnGuardarEdicionProducto", function () {
   }
 
   $.ajax({
-    url: BASE_URL + "?accion=editar",
+    url: BASE_URL_PRODUCTOS + "?accion=editar",
     type: "POST",
     data: formData,
     processData: false,
     contentType: false,
     success: function (resp) {
-      if (resp.trim() === "ok") {
+      resp = String(resp).trim();
+
+      if (resp === "ok") {
         $("#modalEditarProducto").modal("hide");
 
         Swal.fire({
           icon: "success",
           title: "Actualizado",
           text: "Producto actualizado correctamente",
-          timer: 2000,
+          timer: 1800,
           showConfirmButton: false
         });
 
         cargarProductos();
-      } else {
-        console.log(resp);
-        Swal.fire({
-          icon: "error",
-          title: "Error",
-          text: "No se pudo actualizar el producto"
-        });
+        return;
       }
-    },
-    error: function (xhr) {
-      console.log(xhr.responseText);
+
       Swal.fire({
         icon: "error",
         title: "Error",
-        text: "Falló la petición al editar"
+        text: resp.replace("error|", "") || "No se pudo actualizar el producto."
+      });
+    },
+    error: function (xhr) {
+      console.log(xhr.responseText);
+
+      Swal.fire({
+        icon: "error",
+        title: "Error",
+        text: "Falló la petición al editar."
       });
     }
   });
 });
 
 function cargarProductos() {
-  $.get(BASE_URL + "?accion=listar", function (data) {
+  $.get(BASE_URL_PRODUCTOS + "?accion=listar", function (data) {
     if (typeof data === "string") {
       try {
         data = JSON.parse(data);
       } catch (e) {
+        console.log(data);
         data = [];
       }
     }
 
     productosCache = Array.isArray(data) ? data : [];
+
     $("#contador_productos").text(productosCache.length + " productos");
     renderTablaProductos(productosCache);
   }).fail(function (xhr) {
     console.log(xhr.responseText);
+
     Swal.fire({
       icon: "error",
       title: "Error",
-      text: "No se pudieron cargar los productos"
+      text: "No se pudieron cargar los productos."
     });
   });
 }
@@ -205,44 +204,28 @@ function renderTablaProductos(data) {
   if (!data || data.length === 0) {
     $("#tabla_productos").html(`
       <tr>
-        <td colspan="13" class="text-center text-danger">Sin registros</td>
+        <td colspan="13" class="text-center text-danger">
+          Sin productos registrados
+        </td>
       </tr>
     `);
     return;
   }
 
   data.forEach((p, i) => {
-    const badge = (p.estado === "DISPONIBLE")
-      ? `<span class="label label-success">DISPONIBLE</span>`
-      : `<span class="label label-danger">NO_DISPONIBLE</span>`;
+    let badge = `<span class="label label-success">DISPONIBLE</span>`;
 
-    const img = (p.imagen)
-      ? `${BASE_UPLOADS}${p.imagen}`
-      : `https://via.placeholder.com/80x50?text=No+Img`;
-
-    const arrendadorNombre = String(((p.arrendador_nombres ?? '') + ' ' + (p.arrendador_apellidos ?? '')).trim());
-
-    let origenHtml = "";
-
-    if (p.nombre_tienda) {
-      origenHtml = `
-        <span class="label label-primary">TIENDA</span><br>
-        <b>${escapeHtml(p.nombre_tienda)}</b><br>
-        <small>${escapeHtml(p.ciudad_tienda ?? '')}</small>
-      `;
-    } else if (arrendadorNombre !== "") {
-      origenHtml = `
-        <span class="label label-warning">ARRENDADOR</span><br>
-        <b>${escapeHtml(arrendadorNombre)}</b><br>
-        <small>DNI: ${escapeHtml(p.dni_arrendador ?? '-')}</small><br>
-        <small>WhatsApp: ${escapeHtml(p.whatsapp_arrendador ?? '-')}</small>
-      `;
-    } else {
-      origenHtml = `
-        <span class="label label-default">SIN ORIGEN</span><br>
-        <small>No asignado</small>
-      `;
+    if (p.estado === "AGOTADO") {
+      badge = `<span class="label label-warning">AGOTADO</span>`;
     }
+
+    if (p.estado === "INACTIVO") {
+      badge = `<span class="label label-danger">INACTIVO</span>`;
+    }
+
+    const img = p.imagen
+      ? BASE_UPLOADS_PRODUCTOS + p.imagen
+      : "https://via.placeholder.com/80x50?text=No+Img";
 
     html += `
       <tr>
@@ -255,49 +238,57 @@ function renderTablaProductos(data) {
         </td>
 
         <td>
-          <b>${escapeHtml(p.nombre_producto ?? '')}</b><br>
-          <small>ID: ${escapeHtml(p.id_producto ?? '')}</small>
+          <b>${escapeHtml(p.nombre_producto ?? "")}</b><br>
+          <small>ID: ${escapeHtml(p.id_producto ?? "")}</small>
         </td>
 
-        <td>${origenHtml}</td>
+        <td>${escapeHtml(p.nombre_categoria ?? "-")}</td>
+        <td>${escapeHtml(p.nombre_proveedor ?? "Sin proveedor")}</td>
 
         <td>
-          ${escapeHtml(p.marca ?? '')} / ${escapeHtml(p.modelo ?? '')}<br>
-          <small>Color: ${escapeHtml(p.color ?? '-')}</small>
+          ${escapeHtml(p.marca ?? "-")} / ${escapeHtml(p.modelo ?? "-")}
         </td>
 
-        <td>${escapeHtml(p.categoria ?? '-')}</td>
-        <td>${escapeHtml(p.pasajeros ?? '-')}</td>
-        <td>${escapeHtml(p.transmision ?? '-')}</td>
-        <td>${escapeHtml(p.anio ?? '')}</td>
-        <td><b>${escapeHtml(p.placa ?? '')}</b></td>
+        <td>${escapeHtml(p.color ?? "-")}</td>
 
         <td>
           <small>
-            <b>Día:</b> S/ ${escapeHtml(p.precio_dia ?? '0.00')}<br>
-            <b>Hora:</b> S/ ${escapeHtml(p.precio_hora ?? '0.00')}
+            <b>Alm.:</b> ${escapeHtml(p.almacenamiento ?? "-")}<br>
+            <b>RAM:</b> ${escapeHtml(p.ram ?? "-")}
           </small>
         </td>
+
+        <td>${escapeHtml(p.imei ?? "-")}</td>
+
         <td>
-    <small>
-        <b>⭐ ${parseFloat(p.promedio_calificacion || 0).toFixed(1)}</b><br>
-        ${parseInt(p.total_calificaciones || 0)} reseñas<br>
-        ${parseInt(p.total_reservas || 0)} reservas
-    </small>
-</td>
+          <span class="label label-info">${escapeHtml(p.stock ?? "0")}</span>
+        </td>
+
+        <td>
+          <small>
+            <b>Compra:</b> S/ ${escapeHtml(p.precio_compra ?? "0.00")}<br>
+            <b>Venta:</b> S/ ${escapeHtml(p.precio_venta ?? "0.00")}
+          </small>
+        </td>
 
         <td>${badge}</td>
 
         <td>
-          <button class="btn btn-xs bg-light-blue-active" onclick="abrirEditarProducto(${parseInt(p.id_producto)})" title="Editar">
+          <button class="btn btn-xs bg-light-blue-active"
+                  onclick="abrirEditarProducto(${parseInt(p.id_producto)})"
+                  title="Editar">
             <i class="fa fa-fw fa-edit"></i>
           </button>
 
-          <button class="btn btn-xs bg-red-active" onclick="abrirEliminarProducto(${parseInt(p.id_producto)})" title="Eliminar">
+          <button class="btn btn-xs bg-red-active"
+                  onclick="abrirEliminarProducto(${parseInt(p.id_producto)})"
+                  title="Eliminar">
             <i class="fa fa-fw fa-trash"></i>
           </button>
 
-          <button class="btn btn-xs btn-warning" onclick="toggleEstadoProducto(${parseInt(p.id_producto)})" title="Cambiar estado">
+          <button class="btn btn-xs btn-warning"
+                  onclick="toggleEstadoProducto(${parseInt(p.id_producto)})"
+                  title="Cambiar estado">
             <i class="fa fa-ban"></i>
           </button>
         </td>
@@ -314,11 +305,12 @@ function abrirEliminarProducto(id) {
 }
 
 function abrirEditarProducto(id) {
-  $.get(BASE_URL + "?accion=consultar&id=" + id, function (data) {
+  $.get(BASE_URL_PRODUCTOS + "?accion=consultar&id=" + id, function (data) {
     if (typeof data === "string") {
       try {
         data = JSON.parse(data);
       } catch (e) {
+        console.log(data);
         data = [];
       }
     }
@@ -329,42 +321,44 @@ function abrirEditarProducto(id) {
       Swal.fire({
         icon: "error",
         title: "Error",
-        text: "No se encontró el producto"
+        text: "No se encontró el producto."
       });
       return;
     }
 
     $("#id_producto_editar").val(p.id_producto);
-    $("#id_tienda_editar").val(p.id_tienda ?? '');
-    $("#nombre_producto_editar").val(p.nombre_producto ?? '');
-    $("#modelo_editar").val(p.modelo ?? '');
-    $("#anio_editar").val(p.anio ?? '');
-    $("#marca_editar").val(p.marca ?? '');
-    $("#categoria_editar").val(p.categoria ?? '');
-    $("#pasajeros_editar").val(p.pasajeros ?? '');
-    $("#transmision_editar").val(p.transmision ?? '');
-    $("#color_editar").val(p.color ?? '');
-    $("#placa_editar").val(p.placa ?? '');
-    $("#precio_dia_editar").val(p.precio_dia ?? '');
-    $("#precio_hora_editar").val(p.precio_hora ?? '');
-    $("#estado_editar").val(p.estado ?? 'DISPONIBLE');
+    $("#id_categoria_editar").val(p.id_categoria ?? "");
+    $("#id_proveedor_editar").val(p.id_proveedor ?? "");
+    $("#nombre_producto_editar").val(p.nombre_producto ?? "");
+    $("#marca_editar").val(p.marca ?? "");
+    $("#modelo_editar").val(p.modelo ?? "");
+    $("#color_editar").val(p.color ?? "");
+    $("#almacenamiento_editar").val(p.almacenamiento ?? "");
+    $("#ram_editar").val(p.ram ?? "");
+    $("#imei_editar").val(p.imei ?? "");
+    $("#precio_compra_editar").val(p.precio_compra ?? "");
+    $("#precio_venta_editar").val(p.precio_venta ?? "");
+    $("#stock_editar").val(p.stock ?? "");
+    $("#estado_editar").val(p.estado ?? "DISPONIBLE");
     $("#imagen_actual_editar").val(p.imagen ?? "");
+
     $("#imagen_editar").val("");
     $("#preview_nueva_imagen").hide().attr("src", "");
 
-    const rutaActual = (p.imagen)
-      ? `${BASE_UPLOADS}${p.imagen}`
-      : `https://via.placeholder.com/300x180?text=Sin+Imagen`;
+    const rutaActual = p.imagen
+      ? BASE_UPLOADS_PRODUCTOS + p.imagen
+      : "https://via.placeholder.com/300x180?text=Sin+Imagen";
 
     $("#preview_imagen_actual").attr("src", rutaActual);
 
     $("#modalEditarProducto").modal("show");
   }).fail(function (xhr) {
     console.log(xhr.responseText);
+
     Swal.fire({
       icon: "error",
       title: "Error",
-      text: "Falló la petición al consultar"
+      text: "Falló la petición al consultar."
     });
   });
 }
@@ -374,32 +368,47 @@ function toggleEstadoProducto(id) {
 
   if (!p) return;
 
-  const nuevo = (p.estado === "DISPONIBLE") ? "NO_DISPONIBLE" : "DISPONIBLE";
+  let nuevoEstado = "DISPONIBLE";
 
-  $.post(BASE_URL + "?accion=cambiar_estado", { id, estado: nuevo }, function (resp) {
-    if (resp.trim() === "ok") {
+  if (p.estado === "DISPONIBLE") {
+    nuevoEstado = "AGOTADO";
+  } else if (p.estado === "AGOTADO") {
+    nuevoEstado = "INACTIVO";
+  } else {
+    nuevoEstado = "DISPONIBLE";
+  }
+
+  $.post(BASE_URL_PRODUCTOS + "?accion=cambiar_estado", {
+    id: id,
+    estado: nuevoEstado
+  }, function (resp) {
+    resp = String(resp).trim();
+
+    if (resp === "ok") {
       Swal.fire({
         icon: "success",
         title: "Estado actualizado",
-        text: "Estado del producto modificado",
+        text: "Estado del producto modificado.",
         timer: 1500,
         showConfirmButton: false
       });
 
       cargarProductos();
-    } else {
-      Swal.fire({
-        icon: "error",
-        title: "Error",
-        text: "No se pudo cambiar el estado"
-      });
+      return;
     }
-  }).fail(function (xhr) {
-    console.log(xhr.responseText);
+
     Swal.fire({
       icon: "error",
       title: "Error",
-      text: "Falló la petición al cambiar estado"
+      text: resp.replace("error|", "") || "No se pudo cambiar el estado."
+    });
+  }).fail(function (xhr) {
+    console.log(xhr.responseText);
+
+    Swal.fire({
+      icon: "error",
+      title: "Error",
+      text: "Falló la petición al cambiar estado."
     });
   });
 }
@@ -410,7 +419,7 @@ function mostrarImagenProducto(ruta) {
 }
 
 function escapeHtml(text) {
-  return String(text ?? '')
+  return String(text ?? "")
     .replace(/&/g, "&amp;")
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;")
@@ -419,7 +428,7 @@ function escapeHtml(text) {
 }
 
 function escapeAttr(text) {
-  return String(text ?? '')
+  return String(text ?? "")
     .replace(/\\/g, "\\\\")
     .replace(/'/g, "\\'")
     .replace(/"/g, "&quot;");

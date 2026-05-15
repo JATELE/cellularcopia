@@ -3,25 +3,19 @@ error_reporting(E_ALL);
 ini_set('display_errors', 1);
 
 require_once("../models/Productos.php");
-require_once("../models/conexion.php");
 
 $obj = new Productos();
-
-$cn = new Conexion();
-$cn->conectar();
-$db = $cn->getConexion();
 
 $accion = $_GET['accion'] ?? $_POST['accion'] ?? '';
 
 function subirImagenProducto($inputName, $rutaDestino)
 {
     if (!empty($_FILES[$inputName]['name'])) {
-
         $permitidos = ['image/jpeg', 'image/png', 'image/webp'];
         $tipo = $_FILES[$inputName]['type'];
 
         if (!in_array($tipo, $permitidos)) {
-            die("Formato no permitido");
+            die("error|Formato de imagen no permitido");
         }
 
         if (!file_exists($rutaDestino)) {
@@ -29,238 +23,177 @@ function subirImagenProducto($inputName, $rutaDestino)
         }
 
         $extension = strtolower(pathinfo($_FILES[$inputName]['name'], PATHINFO_EXTENSION));
-        $nombreUnico = time() . "_" . uniqid() . "." . $extension;
+        $nombreUnico = "producto_" . time() . "_" . uniqid() . "." . $extension;
 
         if (move_uploaded_file($_FILES[$inputName]['tmp_name'], $rutaDestino . $nombreUnico)) {
             return $nombreUnico;
         }
     }
+
     return null;
 }
 
 switch ($accion) {
 
     case 'registrar':
+        $id_categoria = $_POST['id_categoria'] ?? 0;
+        $id_proveedor = $_POST['id_proveedor'] ?? null;
+        $nombre_producto = trim($_POST['nombre_producto'] ?? '');
+        $marca = trim($_POST['marca'] ?? '');
+        $modelo = trim($_POST['modelo'] ?? '');
+        $color = trim($_POST['color'] ?? '');
+        $almacenamiento = trim($_POST['almacenamiento'] ?? '');
+        $ram = trim($_POST['ram'] ?? '');
+        $imei = trim($_POST['imei'] ?? '');
+        $precio_compra = (float)($_POST['precio_compra'] ?? 0);
+        $precio_venta = (float)($_POST['precio_venta'] ?? 0);
+        $stock = (int)($_POST['stock'] ?? 0);
+        $estado = $_POST['estado'] ?? 'DISPONIBLE';
 
-    $tipo_propietario = $_POST['tipo_propietario'] ?? 'TIENDA';
-
-    $id_tienda = $_POST['id_tienda'] ?? null;
-    $id_arrendador = $_POST['id_arrendador'] ?? null;
-
-    if ($tipo_propietario === 'ARRENDADOR') {
-        $id_tienda = null;
-        $id_arrendador = (int)$id_arrendador;
-
-        if ($id_arrendador <= 0) {
-            echo "error|Seleccione un arrendador válido";
+        if ((int)$id_categoria <= 0 || $nombre_producto === '') {
+            echo "error|Complete los campos obligatorios";
             exit;
         }
-    } else {
-        $id_tienda = (int)$id_tienda;
-        $id_arrendador = null;
 
-        if ($id_tienda <= 0) {
-            echo "error|Seleccione una tienda válida";
-            exit;
+        if (!in_array($estado, ['DISPONIBLE', 'AGOTADO', 'INACTIVO'])) {
+            $estado = 'DISPONIBLE';
         }
-    }
 
-    $nombre_producto = trim($_POST['nombre_producto'] ?? '');
-    $modelo = trim($_POST['modelo'] ?? '');
-    $anio = $_POST['anio'] ?? null;
-    $marca = trim($_POST['marca'] ?? '');
-    $categoria = trim($_POST['categoria'] ?? '');
-    $pasajeros = $_POST['pasajeros'] ?? null;
-    $transmision = trim($_POST['transmision'] ?? '');
-    $color = trim($_POST['color'] ?? '');
-    $placa = trim($_POST['placa'] ?? '');
-    $precio_dia = (float)($_POST['precio_dia'] ?? 0);
-    $precio_hora = (float)($_POST['precio_hora'] ?? 0);
-    $estado = $_POST['estado'] ?? 'DISPONIBLE';
+        $rutaDestino = __DIR__ . "/../../uploads/productos/";
+        $imagen = subirImagenProducto('imagen', $rutaDestino);
 
-    if (
-        $nombre_producto === "" ||
-        $modelo === "" ||
-        $marca === "" ||
-        $categoria === "" ||
-        $transmision === "" ||
-        $placa === "" ||
-        $precio_dia <= 0 ||
-        $precio_hora <= 0
-    ) {
-        echo "error|Complete los campos obligatorios";
-        exit;
-    }
+        echo $obj->registrar_producto(
+            $id_categoria,
+            $id_proveedor,
+            $nombre_producto,
+            $marca,
+            $modelo,
+            $color,
+            $almacenamiento,
+            $ram,
+            $imei,
+            $imagen,
+            $precio_compra,
+            $precio_venta,
+            $stock,
+            $estado
+        ) ? "ok" : "error|No se pudo registrar el producto";
 
-    if (!in_array($estado, ['DISPONIBLE', 'NO_DISPONIBLE'])) {
-        $estado = 'DISPONIBLE';
-    }
-
-    $rutaDestino = __DIR__ . "/../../uploads/productos/";
-    $imagen = subirImagenProducto('imagen', $rutaDestino);
-
-    echo $obj->registrar_producto(
-        $id_tienda,
-        $id_arrendador,
-        $nombre_producto,
-        $modelo,
-        $anio,
-        $marca,
-        $categoria,
-        $pasajeros,
-        $transmision,
-        $color,
-        $placa,
-        $imagen,
-        $precio_dia,
-        $precio_hora,
-        $estado
-    ) ? "ok" : "error|No se pudo registrar el producto";
-
-    break;
+        break;
 
     case 'listar':
         $res = $obj->listar_productos();
         $data = [];
-        while ($fila = $res->fetch_assoc()) {
-            $data[] = $fila;
-        }
-        header('Content-Type: application/json');
-        echo json_encode($data);
-        break;
 
-    case 'listar_disponibles':
-        $res = $obj->listar_productos_disponibles();
-        $data = [];
-        while ($fila = $res->fetch_assoc()) {
-            $data[] = $fila;
+        if ($res) {
+            while ($fila = $res->fetch_assoc()) {
+                $data[] = $fila;
+            }
         }
-        header('Content-Type: application/json');
+
+        header('Content-Type: application/json; charset=UTF-8');
         echo json_encode($data);
         break;
 
     case 'consultar':
-        $id = $_GET['id'] ?? 0;
+        $id = $_GET['id'] ?? $_POST['id'] ?? 0;
         $res = $obj->consultar_producto($id);
         $data = [];
-        while ($fila = $res->fetch_assoc()) {
-            $data[] = $fila;
+
+        if ($res) {
+            while ($fila = $res->fetch_assoc()) {
+                $data[] = $fila;
+            }
         }
-        header('Content-Type: application/json');
+
+        header('Content-Type: application/json; charset=UTF-8');
         echo json_encode($data);
         break;
 
-    case "editar":
-        $id = $_POST["id"] ?? 0;
-        $id_tienda = $_POST["id_tienda"] ?? 0;
-        $nombre_producto = trim($_POST["nombre_producto"] ?? '');
-        $modelo = trim($_POST["modelo"] ?? '');
-        $anio = $_POST["anio"] ?? null;
-        $marca = trim($_POST["marca"] ?? '');
-        $categoria = trim($_POST["categoria"] ?? '');
-        $pasajeros = $_POST["pasajeros"] ?? null;
-        $transmision = trim($_POST["transmision"] ?? '');
-        $color = trim($_POST["color"] ?? '');
-        $placa = trim($_POST["placa"] ?? '');
-        $precio_dia = (float)($_POST["precio_dia"] ?? 0);
-        $precio_hora = (float)($_POST["precio_hora"] ?? 0);
-        $estado = $_POST["estado"] ?? 'DISPONIBLE';
-        $imagen_actual = $_POST["imagen_actual"] ?? "";
+    case 'editar':
+        $id_producto = $_POST['id_producto'] ?? $_POST['id'] ?? 0;
+        $id_categoria = $_POST['id_categoria'] ?? 0;
+        $id_proveedor = $_POST['id_proveedor'] ?? null;
+        $nombre_producto = trim($_POST['nombre_producto'] ?? '');
+        $marca = trim($_POST['marca'] ?? '');
+        $modelo = trim($_POST['modelo'] ?? '');
+        $color = trim($_POST['color'] ?? '');
+        $almacenamiento = trim($_POST['almacenamiento'] ?? '');
+        $ram = trim($_POST['ram'] ?? '');
+        $imei = trim($_POST['imei'] ?? '');
+        $precio_compra = (float)($_POST['precio_compra'] ?? 0);
+        $precio_venta = (float)($_POST['precio_venta'] ?? 0);
+        $stock = (int)($_POST['stock'] ?? 0);
+        $estado = $_POST['estado'] ?? 'DISPONIBLE';
+        $imagen_actual = $_POST['imagen_actual'] ?? null;
 
-        $nuevaImagen = $imagen_actual;
-        $rutaUploads = __DIR__ . "/../../uploads/productos/";
-
-        if (!file_exists($rutaUploads)) {
-            mkdir($rutaUploads, 0777, true);
+        if ((int)$id_producto <= 0 || (int)$id_categoria <= 0 || $nombre_producto === '') {
+            echo "error|Complete los campos obligatorios";
+            exit;
         }
 
-        if (isset($_FILES["imagen"]) && $_FILES["imagen"]["error"] === 0) {
-            $nombreTmp = $_FILES["imagen"]["tmp_name"];
-            $nombreOriginal = $_FILES["imagen"]["name"];
-            $extension = strtolower(pathinfo($nombreOriginal, PATHINFO_EXTENSION));
+        if (!in_array($estado, ['DISPONIBLE', 'AGOTADO', 'INACTIVO'])) {
+            $estado = 'DISPONIBLE';
+        }
 
-            $extPermitidas = ["jpg", "jpeg", "png", "webp"];
+        $imagen = $imagen_actual;
+        $rutaDestino = __DIR__ . "/../../uploads/productos/";
 
-            if (!in_array($extension, $extPermitidas)) {
-                die("Formato de imagen no permitido");
-            }
+        if (!empty($_FILES['imagen']['name'])) {
+            $nuevaImagen = subirImagenProducto('imagen', $rutaDestino);
 
-            $nuevoNombre = "producto_" . time() . "_" . rand(1000, 9999) . "." . $extension;
-            $rutaDestino = $rutaUploads . $nuevoNombre;
-
-            if (move_uploaded_file($nombreTmp, $rutaDestino)) {
-                $nuevaImagen = $nuevoNombre;
+            if ($nuevaImagen) {
+                $imagen = $nuevaImagen;
 
                 if (!empty($imagen_actual)) {
-                    $rutaAnterior = $rutaUploads . $imagen_actual;
+                    $rutaAnterior = $rutaDestino . $imagen_actual;
+
                     if (file_exists($rutaAnterior)) {
                         @unlink($rutaAnterior);
                     }
                 }
-            } else {
-                die("No se pudo mover la nueva imagen");
             }
         }
 
-        $sql = "UPDATE producto SET
-                    id_tienda = ?,
-                    nombre_producto = ?,
-                    modelo = ?,
-                    anio = ?,
-                    marca = ?,
-                    categoria = ?,
-                    pasajeros = ?,
-                    transmision = ?,
-                    color = ?,
-                    placa = ?,
-                    precio_dia = ?,
-                    precio_hora = ?,
-                    estado = ?,
-                    imagen = ?
-                WHERE id_producto = ?";
+        echo $obj->editar_producto(
+            $id_producto,
+            $id_categoria,
+            $id_proveedor,
+            $nombre_producto,
+            $marca,
+            $modelo,
+            $color,
+            $almacenamiento,
+            $ram,
+            $imei,
+            $imagen,
+            $precio_compra,
+            $precio_venta,
+            $stock,
+            $estado
+        ) ? "ok" : "error|No se pudo editar el producto";
 
-        $stmt = $db->prepare($sql);
+        break;
 
-        if (!$stmt) {
-            die("Error en prepare: " . $db->error);
+    case 'eliminar':
+        $id = $_POST['id'] ?? 0;
+        echo $obj->eliminar_producto($id) ? "ok" : "error|No se pudo eliminar";
+        break;
+
+    case 'cambiar_estado':
+        $id = $_POST['id'] ?? 0;
+        $estado = $_POST['estado'] ?? '';
+
+        if (!in_array($estado, ['DISPONIBLE', 'AGOTADO', 'INACTIVO'])) {
+            echo "error|Estado inválido";
+            exit;
         }
 
-        $id_tienda = (int)$id_tienda;
-        $anio = ($anio === "" || $anio === null) ? null : (int)$anio;
-        $pasajeros = ($pasajeros === "" || $pasajeros === null) ? null : (int)$pasajeros;
-
-        $stmt->bind_param(
-            "issississsddssi",
-            $id_tienda,
-            $nombre_producto,
-            $modelo,
-            $anio,
-            $marca,
-            $categoria,
-            $pasajeros,
-            $transmision,
-            $color,
-            $placa,
-            $precio_dia,
-            $precio_hora,
-            $estado,
-            $nuevaImagen,
-            $id
-        );
-
-        echo $stmt->execute() ? "ok" : "error: " . $stmt->error;
-        exit;
+        echo $obj->cambiar_estado($id, $estado) ? "ok" : "error|No se pudo cambiar estado";
         break;
 
-    case "eliminar":
-        $id = $_POST["id"] ?? 0;
-        echo $obj->eliminar_producto($id) ? "ok" : "error";
-        break;
-
-    case "cambiar_estado":
-        $id = $_POST["id"] ?? 0;
-        $estado = $_POST["estado"] ?? '';
-        echo $obj->cambiar_estado($id, $estado) ? "ok" : "error";
+    default:
+        echo "error|Acción no válida";
         break;
 }
 ?>

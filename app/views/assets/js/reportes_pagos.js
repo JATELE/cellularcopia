@@ -1,129 +1,218 @@
 let pagosCache = [];
+const BASE_URL_PAGOS = "../controllers/PagoController.php";
 
-document.addEventListener("DOMContentLoaded", () => {
+$(document).ready(function () {
   cargarPagos();
+});
 
-  const buscador = document.getElementById("buscador_pago");
-  const btnLimpiar = document.getElementById("btnLimpiarBusquedaPago");
+$(document).on("keyup", "#buscador_pago", function () {
+  const q = $(this).val().trim().toLowerCase();
 
-  buscador.addEventListener("input", filtrar);
-  btnLimpiar.addEventListener("click", () => {
-    buscador.value = "";
-    filtrar();
+  if (q === "") {
+    $("#contador_pagos").text(pagosCache.length + " pagos");
+    renderTablaPagos(pagosCache);
+    return;
+  }
+
+  const filtrados = pagosCache.filter(p => {
+    return (
+      String(p.id_pago ?? "").toLowerCase().includes(q) ||
+      String(p.id_venta ?? "").toLowerCase().includes(q) ||
+      String(p.id_servicio ?? "").toLowerCase().includes(q) ||
+      String(p.cliente_nombre ?? "").toLowerCase().includes(q) ||
+      String(p.cliente_dni ?? "").toLowerCase().includes(q) ||
+      String(p.tipo_pago ?? "").toLowerCase().includes(q) ||
+      String(p.metodo_pago ?? "").toLowerCase().includes(q) ||
+      String(p.estado ?? "").toLowerCase().includes(q) ||
+      String(p.equipo ?? "").toLowerCase().includes(q) ||
+      String(p.servicio_marca ?? "").toLowerCase().includes(q) ||
+      String(p.servicio_modelo ?? "").toLowerCase().includes(q) ||
+      String(p.servicio_imei ?? "").toLowerCase().includes(q) ||
+      String(p.observaciones ?? "").toLowerCase().includes(q)
+    );
   });
 
-  document.getElementById("btnConfirmarAnularPago").addEventListener("click", anularPago);
+  $("#contador_pagos").text(filtrados.length + " pagos");
+  renderTablaPagos(filtrados);
+});
+
+$(document).on("click", "#btnLimpiarBusquedaPago", function () {
+  $("#buscador_pago").val("");
+  $("#contador_pagos").text(pagosCache.length + " pagos");
+  renderTablaPagos(pagosCache);
+});
+
+$(document).on("click", "#btnConfirmarAnularPago", function () {
+  const id_pago = $("#id_pago_anular").val();
+
+  $.post(BASE_URL_PAGOS + "?accion=anular", { id_pago: id_pago }, function (resp) {
+    resp = String(resp).trim();
+
+    if (resp === "ok") {
+      $("#modalAnularPago").modal("hide");
+
+      Swal.fire({
+        icon: "success",
+        title: "Pago anulado",
+        text: "El pago fue anulado correctamente.",
+        timer: 1800,
+        showConfirmButton: false
+      });
+
+      cargarPagos();
+      return;
+    }
+
+    Swal.fire({
+      icon: "error",
+      title: "Error",
+      text: "No se pudo anular el pago."
+    });
+  }).fail(function (xhr) {
+    console.log(xhr.responseText);
+
+    Swal.fire({
+      icon: "error",
+      title: "Error",
+      text: "Falló la petición al anular el pago."
+    });
+  });
 });
 
 function cargarPagos() {
-  fetch("../controllers/PagoController.php?accion=listar")
-    .then(r => r.json())
-    .then(data => {
-      pagosCache = Array.isArray(data) ? data : [];
-      renderTabla(pagosCache);
-    })
-    .catch(() => {
-      pagosCache = [];
-      renderTabla([]);
+  $.get(BASE_URL_PAGOS + "?accion=listar", function (data) {
+    if (typeof data === "string") {
+      try {
+        data = JSON.parse(data);
+      } catch (e) {
+        console.log(data);
+        data = [];
+      }
+    }
+
+    pagosCache = Array.isArray(data) ? data : [];
+
+    $("#contador_pagos").text(pagosCache.length + " pagos");
+    renderTablaPagos(pagosCache);
+  }).fail(function (xhr) {
+    console.log(xhr.responseText);
+
+    Swal.fire({
+      icon: "error",
+      title: "Error",
+      text: "No se pudieron cargar los pagos."
     });
+  });
 }
 
-function renderTabla(lista) {
-  const tbody = document.getElementById("tabla_pagos");
-  tbody.innerHTML = "";
+function renderTablaPagos(data) {
+  let html = "";
 
-  lista.forEach((p, i) => {
-    const cliente = `${escapeHtml(p.cliente_nombre)} (DNI: ${escapeHtml(p.cliente_dni)})`;
-    const vehiculo = `${escapeHtml(p.nombre_producto)} (${escapeHtml(p.placa)})`;
+  if (!data || data.length === 0) {
+    $("#tabla_pagos").html(`
+      <tr>
+        <td colspan="11" class="text-center text-danger">
+          Sin pagos registrados
+        </td>
+      </tr>
+    `);
+    return;
+  }
 
-    const estado = (p.estado === "ANULADO")
-      ? `<span class="label label-danger">ANULADO</span>`
-      : `<span class="label label-success">REGISTRADO</span>`;
+  data.forEach((p, i) => {
+    const estado = String(p.estado ?? "REGISTRADO").toUpperCase();
 
-    const btn = (p.estado === "REGISTRADO")
-      ? `<button class="btn btn-xs btn-danger" onclick="abrirAnular(${p.id_pago})" title="Anular pago">
-           <i class="fa fa-ban"></i>
-         </button>`
-      : `<span class="text-muted">—</span>`;
+    const badgeEstado = estado === "REGISTRADO"
+      ? `<span class="label label-success">REGISTRADO</span>`
+      : `<span class="label label-danger">ANULADO</span>`;
 
-    tbody.innerHTML += `
+    const tipo = String(p.tipo_pago ?? "").toUpperCase();
+
+    let referencia = "-";
+    let detalle = "-";
+
+    if (tipo === "VENTA") {
+      referencia = `<span class="label label-primary">VENTA #${escapeHtml(p.id_venta ?? "")}</span>`;
+      detalle = `
+        <small>
+          <b>Total venta:</b> S/ ${escapeHtml(p.venta_total ?? "0.00")}<br>
+          <b>Fecha venta:</b> ${escapeHtml(p.fecha_venta ?? "-")}
+        </small>
+      `;
+    }
+
+    if (tipo === "SERVICIO" || tipo === "ADELANTO") {
+      referencia = `<span class="label label-warning">SERVICIO #${escapeHtml(p.id_servicio ?? "")}</span>`;
+      detalle = `
+        <small>
+          <b>Equipo:</b> ${escapeHtml(p.equipo ?? "-")}<br>
+          <b>Marca/Modelo:</b> ${escapeHtml(p.servicio_marca ?? "-")} / ${escapeHtml(p.servicio_modelo ?? "-")}<br>
+          <b>IMEI:</b> ${escapeHtml(p.servicio_imei ?? "-")}<br>
+          <b>Estado servicio:</b> ${escapeHtml(p.servicio_estado ?? "-")}
+        </small>
+      `;
+    }
+
+    const botonAnular = estado === "REGISTRADO"
+      ? `
+        <button class="btn btn-xs bg-red-active"
+                onclick="abrirAnularPago(${parseInt(p.id_pago)})"
+                title="Anular">
+          <i class="fa fa-ban"></i>
+        </button>
+      `
+      : `
+        <button class="btn btn-xs btn-default" disabled title="Ya anulado">
+          <i class="fa fa-ban"></i>
+        </button>
+      `;
+
+    html += `
       <tr>
         <td>${i + 1}</td>
-        <td>#${escapeHtml(p.id_reserva)}</td>
-        <td>${cliente}</td>
-        <td>${vehiculo}</td>
-        <td>S/ ${num(p.monto)}</td>
-        <td>${escapeHtml(p.tipo_pago)}</td>
-        <td>${escapeHtml(p.metodo_pago)}</td>
-        <td>${escapeHtml(p.fecha_pago)}</td>
-        <td>${estado}</td>
-        <td>${btn}</td>
+
+        <td>
+          ${referencia}<br>
+          <small>Pago #${escapeHtml(p.id_pago ?? "")}</small>
+        </td>
+
+        <td>
+          <b>${escapeHtml(p.cliente_nombre ?? "-")}</b><br>
+          <small>DNI: ${escapeHtml(p.cliente_dni ?? "-")}</small>
+        </td>
+
+        <td>${detalle}</td>
+
+        <td><b>S/ ${escapeHtml(p.monto ?? "0.00")}</b></td>
+
+        <td>${escapeHtml(p.tipo_pago ?? "-")}</td>
+
+        <td>${escapeHtml(p.metodo_pago ?? "-")}</td>
+
+        <td>${escapeHtml(p.fecha_pago ?? "-")}</td>
+
+        <td>${badgeEstado}</td>
+
+        <td>${escapeHtml(p.observaciones ?? "-")}</td>
+
+        <td>${botonAnular}</td>
       </tr>
     `;
   });
 
-  document.getElementById("contador_pagos").textContent =
-    `${lista.length} pago${lista.length === 1 ? "" : "s"}`;
+  $("#tabla_pagos").html(html);
 }
 
-function filtrar() {
-  const q = (document.getElementById("buscador_pago").value || "").toLowerCase().trim();
-  if (!q) return renderTabla(pagosCache);
-
-  const filtrado = pagosCache.filter(p => {
-    const texto = [
-      p.id_reserva,
-      p.cliente_nombre, p.cliente_dni,
-      p.nombre_producto, p.placa,
-      p.monto,
-      p.tipo_pago, p.metodo_pago,
-      p.estado, p.fecha_pago,
-      p.descripcion
-    ].join(" ").toLowerCase();
-
-    return texto.includes(q);
-  });
-
-  renderTabla(filtrado);
-}
-
-function abrirAnular(id) {
-  document.getElementById("id_pago_anular").value = id;
+function abrirAnularPago(id) {
+  $("#id_pago_anular").val(id);
   $("#modalAnularPago").modal("show");
 }
 
-function anularPago() {
-  const id = document.getElementById("id_pago_anular").value;
-
-  const fd = new FormData();
-  fd.append("accion", "anular");
-  fd.append("id_pago", id);
-
-  fetch("../controllers/PagoController.php", { method: "POST", body: fd })
-    .then(r => r.text())
-    .then(resp => {
-      if (resp.trim() === "ok") {
-        $("#modalAnularPago").modal("hide");
-        Swal.fire({ icon: "success", title: "Anulado", text: "Pago anulado correctamente" });
-        cargarPagos();
-      } else {
-        Swal.fire({ icon: "error", title: "Error", text: "No se pudo anular el pago" });
-      }
-    })
-    .catch(() => Swal.fire({ icon: "error", title: "Error", text: "Error de conexión" }));
-}
-
-
-function escapeHtml(str) {
-  return String(str ?? "")
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;")
-    .replaceAll('"', "&quot;")
-    .replaceAll("'", "&#039;");
-}
-
-function num(v) {
-  const n = parseFloat(v || "0");
-  return n.toFixed(2);
+function escapeHtml(text) {
+  return String(text ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#039;");
 }

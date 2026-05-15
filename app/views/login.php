@@ -369,7 +369,7 @@ $error = $_GET['error'] ?? '';
 
         <div class="login-right">
             <div class="login-card">
-<form action="/tecno/app/controllers/LoginController.php" method="POST" class="login-form active">
+<form action=" ../app/controllers/LoginController.php" method="POST" class="login-form active">
 
     <div class="login-header">
         <h2>Iniciar sesión</h2>
@@ -413,7 +413,7 @@ $error = $_GET['error'] ?? '';
             class="btn-login"
         >
 
-        <a href="/tecno/WEB/index.php" class="btn-volver">
+        <a href=" ../WEB/index.php" class="btn-volver">
             ← Volver a la página principal
         </a>
 

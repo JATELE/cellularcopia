@@ -3,9 +3,9 @@
   <!-- Logo -->
   <a href="index2.html" class="logo">
     <!-- mini logo for sidebar mini 50x50 pixels -->
-    <span class="logo-mini"><b>D</b>RS</span>
+    <span class="logo-mini"><b>J</b>T</span>
     <!-- logo for regular state and mobile devices -->
-    <span class="logo-lg"><b>Ren</b>Taoo</span>
+    <span class="logo-lg"><b>Ja</b>Tele</span>
   </a>
   <!-- Header Navbar: style can be found in header.less -->
   <nav class="navbar navbar-static-top">
@@ -18,7 +18,7 @@
         <!-- User Account: style can be found in dropdown.less -->
         <li class="dropdown user user-menu">
           <a href="#" class="dropdown-toggle" data-toggle="dropdown">
-        
+
             <span class="hidden-xs">
               <?php //inicio
               echo $nombre_usuario . " " . $apellido_usuario
@@ -29,7 +29,7 @@
           <ul class="dropdown-menu">
             <!-- User image -->
             <li class="user-header">
-              
+
               <p>
                 <?php //inicio
                 echo $nombre_usuario . " " . $apellido_usuario
@@ -59,10 +59,10 @@
   <section class="sidebar">
     <!-- Sidebar user panel -->
     <div class="user-panel" style="padding:10px;">
-  <div style="display:flex; align-items:center; gap:10px;">
-    
-    <!-- Inicial -->
-    <div style="
+      <div style="display:flex; align-items:center; gap:10px;">
+
+        <!-- Inicial -->
+        <div style="
       width:35px;
       height:35px;
       border-radius:50%;
@@ -73,22 +73,22 @@
       justify-content:center;
       font-weight:bold;
     ">
-      <?php echo strtoupper(substr($nombre_usuario, 0, 1)); ?>
+          <?php echo strtoupper(substr($nombre_usuario, 0, 1)); ?>
+        </div>
+
+        <!-- Nombre + estado -->
+        <div>
+          <p style="margin:0; font-weight:600; color:#fff;">
+            <?php echo $nombre_usuario . " " . $apellido_usuario; ?>
+          </p>
+
+          <a href="#" style="color:#b8c7ce; font-size:12px;">
+            <i class="fa fa-circle text-success"></i> Online
+          </a>
+        </div>
+
+      </div>
     </div>
-
-    <!-- Nombre + estado -->
-    <div>
-      <p style="margin:0; font-weight:600; color:#fff;">
-        <?php echo $nombre_usuario . " " . $apellido_usuario; ?>
-      </p>
-
-      <a href="#" style="color:#b8c7ce; font-size:12px;">
-        <i class="fa fa-circle text-success"></i> Online
-      </a>
-    </div>
-
-  </div>
-</div>
     <!-- sidebar menu: : style can be found in sidebar.less -->
     <ul class="sidebar-menu" data-widget="tree">
       <li class="header">MAIN NAVIGATION</li>
@@ -97,7 +97,7 @@
       if ($privilegios_usuario == 1) {
         ?>
         <!-- Inicio Escribimos el html -->
-        <li class="active">
+        <li>
           <a href="dashboard.php"> <i class="fa fa-dashboard"></i> <span>Dashboard</span> </a>
         </li>
         <li class="treeview">
@@ -134,94 +134,21 @@
         </li>
         <li class="treeview">
           <a href="#">
-            <i class="fa fa-cube"></i> <span>TIendas</span>
+            <i class="fa fa-cube"></i> <span>Proveedores</span>
             <span class="pull-right-container">
               <i class="fa fa-angle-left pull-right"></i>
             </span>
           </a>
           <ul class="treeview-menu">
             <li>
-              <a href="panel_tienda_registrar.php"><i class="fa fa-circle-o"></i> Registrar </a>
+              <a href="panel_proveedores_registrar.php"><i class="fa fa-circle-o"></i> Registrar </a>
             </li>
             <li>
               <a href="panel_tienda_reportes.php"><i class="fa fa-circle-o"></i> Reportes </a>
             </li>
           </ul>
         </li>
-                <li class="treeview">
-          <a href="#">
-            <i class="fa fa-cube"></i> <span>Arrendadores Particulares</span>
-            <span class="pull-right-container">
-              <i class="fa fa-angle-left pull-right"></i>
-            </span>
-          </a>
-          <ul class="treeview-menu">
-            <li>
-              <a href="panel_arrendador_registra.php"><i class="fa fa-circle-o"></i> Registrar </a>
-            </li>
-            <li>
-              <a href="panel_arrendador_reportes.php"><i class="fa fa-circle-o"></i> Reportes </a>
-            </li>
-          </ul>
         </li>
-        <li class="treeview">
-          <a href="#">
-            <i class="fa fa-cube"></i> <span>Reservas</span>
-            <span class="pull-right-container">
-              <i class="fa fa-angle-left pull-right"></i>
-            </span>
-          </a>
-          <ul class="treeview-menu">
-            <li>
-              <a href="panel_reservas_registrar.php"><i class="fa fa-circle-o"></i> Registrar </a>
-            </li>
-            <li>
-              <a href="panel_reservas_reportes.php"><i class="fa fa-circle-o"></i> Reportes </a>
-            </li>
-          </ul>
-        </li>
-        <li class="treeview">
-  <a href="#">
-    <i class="fa fa-gift"></i> <span>Beneficios</span>
-    <span class="pull-right-container">
-      <i class="fa fa-angle-left pull-right"></i>
-    </span>
-  </a>
-
-  <ul class="treeview-menu">
-
-    <li>
-      <a href="panel_empresas_aliadas_registrar.php">
-        <i class="fa fa-circle-o"></i> Registrar empresa aliada
-      </a>
-    </li>
-
-    <li>
-      <a href="panel_empresas_aliadas_reportes.php">
-        <i class="fa fa-circle-o"></i> Reporte empresas aliadas
-      </a>
-    </li>
-
-    <li>
-      <a href="panel_beneficios_arrendador_registrar.php">
-        <i class="fa fa-circle-o"></i> Registrar beneficio
-      </a>
-    </li>
-
-    <li>
-      <a href="panel_beneficios_arrendador_reportes.php">
-        <i class="fa fa-circle-o"></i> Reporte beneficios
-      </a>
-    </li>
-
-    <li>
-      <a href="panel_beneficios_usados_reportes.php">
-        <i class="fa fa-circle-o"></i> Beneficios usados
-      </a>
-    </li>
-
-  </ul>
-</li>
         <li class="treeview">
           <a href="#">
             <i class="fa fa-users"></i> <span>Usuarios</span>
@@ -240,17 +167,26 @@
         </li>
         <li class="treeview">
           <a href="#">
-            <i class="fa fa-users"></i> <span>Pagos</span>
+            <i class="fa fa-users"></i> <span>Ventas y Pagos</span>
             <span class="pull-right-container">
               <i class="fa fa-angle-left pull-right"></i>
             </span>
           </a>
           <ul class="treeview-menu">
             <li>
-              <a href="panel_pagos_registrar.php"><i class="fa fa-circle-o"></i> Registrar</a>
+              <a href="panel_pagos_registrar.php"><i class="fa fa-circle-o"></i> Registrar Pago</a>
             </li>
             <li>
-              <a href="panel_pagos_reportes.php"><i class="fa fa-circle-o"></i> Reportes </a>
+              <a href="panel_pagos_reportes.php"><i class="fa fa-circle-o"></i> Reportes Pago</a>
+            </li>
+            <li>
+              <a href="panel_ventas_registrar.php"><i class="fa fa-circle-o"></i> Registrar Venta</a>
+            </li>
+            <li>
+              <a href="panel_ventas_reportes.php"><i class="fa fa-circle-o"></i> Reportes Venta</a>
+            </li>
+            <li>
+              <a href="panel_detalle_ventas_reportes.php"><i class="fa fa-circle-o"></i>Detalle de Venta</Details></a>
             </li>
           </ul>
         </li>

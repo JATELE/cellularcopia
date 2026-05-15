@@ -14,6 +14,7 @@ $privilegios_usuario = $_SESSION["usuario_sesion"]["id_rol"];
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <title>Reporte de Tiendas</title>
   <meta content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" name="viewport"/>
+  <link rel="stylesheet" href="assets/css/dashboard-tech.css?v=1">
   <?php include_once("default/links-head.php") ?>
 </head>
 
@@ -25,10 +26,10 @@ $privilegios_usuario = $_SESSION["usuario_sesion"]["id_rol"];
   <div class="content-wrapper">
 
     <section class="content-header">
-      <h1> Reporte de Tiendas <small>Control panel</small> </h1>
+      <h1>Reporte de Proveedores <small>Control panel</small></h1>
       <ol class="breadcrumb">
         <li><a href="dashboard.php"><i class="fa fa-dashboard"></i> Home</a></li>
-        <li class="active">Reporte Tiendas</li>
+        <li class="active">Reporte Proveedores</li>
       </ol>
     </section>
 
@@ -40,10 +41,13 @@ $privilegios_usuario = $_SESSION["usuario_sesion"]["id_rol"];
           <div class="row" style="margin-bottom:15px;">
             <div class="col-md-5">
               <div class="input-group">
-                <input type="text" id="buscador_tienda" class="form-control"
-                       placeholder="Buscar por nombre, ciudad, dirección, RUC, teléfono...">
+                <input type="text"
+                       id="buscador_proveedor"
+                       class="form-control"
+                       placeholder="Buscar por nombre, RUC, teléfono, email, ciudad o estado...">
+
                 <span class="input-group-btn">
-                  <button class="btn btn-default" id="btnLimpiarBusquedaTienda" type="button">
+                  <button class="btn btn-default" id="btnLimpiarBusquedaProveedor" type="button">
                     <i class="fa fa-eraser"></i>
                   </button>
                 </span>
@@ -51,37 +55,38 @@ $privilegios_usuario = $_SESSION["usuario_sesion"]["id_rol"];
             </div>
 
             <div class="col-md-3">
-              <span class="label label-primary" id="contador_tiendas" style="font-size:14px;">
-                0 tiendas
+              <span class="label label-primary"
+                    id="contador_proveedores"
+                    style="font-size:14px;">
+                0 proveedores
               </span>
             </div>
 
             <div class="col-md-4 text-right">
-  <a href="#" class="btn btn-success" onclick="exportarTiendasExcel()">
-    <i class="fa fa-file-excel-o"></i> Exportar Excel
-  </a>
-
-  <a href="panel_tienda_registrar.php" class="btn btn-primary">
-    <i class="fa fa-plus"></i> Nueva Tienda
-  </a>
-</div>
+              <a href="panel_proveedores_registrar.php"
+                 class="btn btn-primary">
+                <i class="fa fa-plus"></i> Nuevo Proveedor
+              </a>
+            </div>
           </div>
 
           <table class="table table-hover table-bordered" style="background:#fff;">
             <thead>
               <tr>
                 <th>#</th>
-                <th>Nombre</th>
-                <th>Ciudad</th>
-                <th>Dirección</th>
+                <th>Proveedor</th>
                 <th>RUC</th>
                 <th>Teléfono</th>
-                <th>Google Maps</th>
+                <th>Email</th>
+                <th>Ciudad</th>
+                <th>Dirección</th>
+                <th>Estado</th>
                 <th>Registro</th>
                 <th>Opciones</th>
               </tr>
             </thead>
-            <tbody id="tabla_tiendas"></tbody>
+
+            <tbody id="tabla_proveedores"></tbody>
           </table>
 
         </div>
@@ -91,104 +96,158 @@ $privilegios_usuario = $_SESSION["usuario_sesion"]["id_rol"];
 
   </div>
 
-  <div class="modal fade" id="modalEliminarTienda" tabindex="-1" role="dialog">
-    <div class="modal-dialog" role="document">
+  <!-- MODAL ELIMINAR -->
+  <div class="modal fade" id="modalEliminarProveedor" tabindex="-1">
+    <div class="modal-dialog">
       <div class="modal-content">
+
         <div class="modal-header">
-          <button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">&times;</span></button>
-          <h4 class="modal-title">Eliminar Tienda</h4>
+          <button type="button"
+                  class="close"
+                  data-dismiss="modal">
+            <span>&times;</span>
+          </button>
+          <h4 class="modal-title">Eliminar Proveedor</h4>
         </div>
+
         <div class="modal-body text-center">
-          <input type="hidden" id="id_tienda_eliminar">
-          <h3>¿Seguro que deseas eliminar esta tienda?</h3>
+          <input type="hidden" id="id_proveedor_eliminar">
+          <h3>¿Seguro que deseas eliminar este proveedor?</h3>
           <p class="text-danger">Esta acción no es reversible.</p>
         </div>
+
         <div class="modal-footer">
-          <button type="button" class="btn btn-default" data-dismiss="modal">Cancelar</button>
-          <button type="button" class="btn btn-danger" id="btnConfirmarEliminarTienda">Confirmar</button>
+          <button type="button"
+                  class="btn btn-default"
+                  data-dismiss="modal">
+            Cancelar
+          </button>
+
+          <button type="button"
+                  class="btn btn-danger"
+                  id="btnConfirmarEliminarProveedor">
+            Confirmar
+          </button>
         </div>
+
       </div>
     </div>
   </div>
 
-  <div class="modal fade" id="modalEditarTienda" tabindex="-1" role="dialog">
-    <div class="modal-dialog modal-lg" role="document">
+  <!-- MODAL EDITAR -->
+  <div class="modal fade" id="modalEditarProveedor" tabindex="-1">
+    <div class="modal-dialog modal-lg">
       <div class="modal-content">
+
         <div class="modal-header">
-          <button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">&times;</span></button>
-          <h4 class="modal-title">Editar Tienda</h4>
+          <button type="button"
+                  class="close"
+                  data-dismiss="modal">
+            <span>&times;</span>
+          </button>
+          <h4 class="modal-title">Editar Proveedor</h4>
         </div>
 
         <div class="modal-body">
-          <input type="hidden" id="id_tienda_editar">
+
+          <input type="hidden" id="id_proveedor_editar">
 
           <div class="row">
             <div class="col-md-6">
               <div class="form-group">
-                <label>Nombre *</label>
-                <input type="text" class="form-control" id="nombre_tienda_editar">
+                <label>Nombre del proveedor *</label>
+                <input type="text"
+                       class="form-control"
+                       id="nombre_proveedor_editar">
               </div>
             </div>
 
             <div class="col-md-6">
               <div class="form-group">
-                <label>Ciudad *</label>
-                <input type="text" class="form-control" id="ciudad_editar" placeholder="Ej: Pucallpa">
+                <label>RUC</label>
+                <input type="text"
+                       class="form-control"
+                       id="ruc_editar">
+              </div>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col-md-4">
+              <div class="form-group">
+                <label>Teléfono</label>
+                <input type="text"
+                       class="form-control"
+                       id="telefono_editar">
+              </div>
+            </div>
+
+            <div class="col-md-4">
+              <div class="form-group">
+                <label>Email</label>
+                <input type="email"
+                       class="form-control"
+                       id="email_editar">
+              </div>
+            </div>
+
+            <div class="col-md-4">
+              <div class="form-group">
+                <label>Ciudad</label>
+                <input type="text"
+                       class="form-control"
+                       id="ciudad_editar">
               </div>
             </div>
           </div>
 
           <div class="form-group">
-            <label>Dirección *</label>
-            <input type="text" class="form-control" id="direccion_editar">
+            <label>Dirección</label>
+            <input type="text"
+                   class="form-control"
+                   id="direccion_editar">
           </div>
 
-          <div class="row">
-            <div class="col-md-4">
-              <div class="form-group">
-                <label>RUC</label>
-                <input type="text" class="form-control" id="ruc_editar">
-              </div>
-            </div>
-
-            <div class="col-md-4">
-              <div class="form-group">
-                <label>Teléfono</label>
-                <input type="text" class="form-control" id="telefono_editar">
-              </div>
-            </div>
-
-            <div class="col-md-4">
-              <div class="form-group">
-                <label>Google Maps (URL)</label>
-                <input type="url" class="form-control" id="google_maps_editar" placeholder="https://maps.google.com/...">
-              </div>
-            </div>
+          <div class="form-group">
+            <label>Estado</label>
+            <select id="estado_editar" class="form-control">
+              <option value="ACTIVO">ACTIVO</option>
+              <option value="INACTIVO">INACTIVO</option>
+            </select>
           </div>
 
         </div>
 
         <div class="modal-footer">
-          <button type="button" class="btn btn-default" data-dismiss="modal">Cancelar</button>
-          <button type="button" class="btn btn-primary" id="btnGuardarEdicionTienda">
+          <button type="button"
+                  class="btn btn-default"
+                  data-dismiss="modal">
+            Cancelar
+          </button>
+
+          <button type="button"
+                  class="btn btn-primary"
+                  id="btnGuardarEdicionProveedor">
             <i class="fa fa-save"></i> Guardar cambios
           </button>
         </div>
+
       </div>
     </div>
   </div>
 
-  <?php require_once("default/footer.php");?>
+  <?php require_once("default/footer.php"); ?>
 </div>
 
-<?php require_once("default/links-script.php");?>
+<?php require_once("default/links-script.php"); ?>
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-<script src="assets/js/reportes_tienda.js?v=2"></script>
-<script>
-function exportarTiendasExcel() {
-    let buscar = document.getElementById("buscador_tienda").value.trim();
+<script src="assets/js/reportes_proveedores.js?v=<?= time(); ?>"></script>
 
-    let url = "../controllers/ExportarExcelController.php?reporte=tiendas";
+<script>
+function exportarProveedoresExcel() {
+    let buscar = document.getElementById("buscador_proveedor").value.trim();
+
+    let url = "../controllers/ExportarExcelController.php?reporte=proveedores";
 
     if (buscar !== "") {
         url += "&buscar=" + encodeURIComponent(buscar);
@@ -197,5 +256,6 @@ function exportarTiendasExcel() {
     window.location.href = url;
 }
 </script>
+
 </body>
 </html>

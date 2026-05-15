@@ -1,0 +1,548 @@
+:root {
+  --j-bg: #eef3f8;
+  --j-surface: #ffffff;
+  --j-surface-soft: #f7faff;
+  --j-dark: #0f172a;
+  --j-muted: #64748b;
+  --j-line: #dbe4ef;
+  --j-blue: #2563eb;
+  --j-blue-dark: #1e40af;
+  --j-cyan: #06b6d4;
+  --j-green: #16a34a;
+  --j-orange: #f97316;
+  --j-red: #dc2626;
+  --j-purple: #7c3aed;
+  --j-shadow: 0 18px 45px rgba(15, 23, 42, 0.08);
+  --j-radius: 22px;
+}
+
+body.jatele-body {
+  background: var(--j-bg) !important;
+  font-family: "Source Sans Pro", Arial, sans-serif;
+}
+
+.jatele-wrapper {
+  background:
+    radial-gradient(circle at top left, rgba(37, 99, 235, 0.12), transparent 32%),
+    radial-gradient(circle at top right, rgba(6, 182, 212, 0.12), transparent 30%),
+    var(--j-bg) !important;
+  min-height: 100vh;
+}
+
+.jatele-content {
+  padding: 22px;
+}
+
+.jatele-header {
+  padding: 28px 26px 10px 26px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 22px;
+}
+
+.jatele-header h1 {
+  margin: 5px 0 6px;
+  font-size: 32px;
+  font-weight: 800;
+  color: var(--j-dark);
+  letter-spacing: -0.6px;
+}
+
+.jatele-header p {
+  margin: 0;
+  color: var(--j-muted);
+  font-size: 15px;
+}
+
+.jatele-label {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 13px;
+  border-radius: 999px;
+  background: rgba(37, 99, 235, 0.1);
+  color: var(--j-blue-dark);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+}
+
+.jatele-header-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.jatele-btn-primary,
+.jatele-btn-secondary {
+  border: none;
+  text-decoration: none;
+  border-radius: 14px;
+  padding: 12px 18px;
+  font-weight: 700;
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  transition: all 0.25s ease;
+}
+
+.jatele-btn-primary {
+  background: linear-gradient(135deg, var(--j-blue), var(--j-cyan));
+  color: #fff;
+  box-shadow: 0 14px 28px rgba(37, 99, 235, 0.25);
+}
+
+.jatele-btn-secondary {
+  background: #fff;
+  color: var(--j-dark);
+  border: 1px solid var(--j-line);
+}
+
+.jatele-btn-primary:hover,
+.jatele-btn-secondary:hover {
+  transform: translateY(-2px);
+  text-decoration: none;
+}
+
+.jatele-btn-primary:hover {
+  color: #fff;
+}
+
+.jatele-hero {
+  border-radius: 28px;
+  padding: 28px;
+  color: #fff;
+  background:
+    linear-gradient(135deg, rgba(15, 23, 42, 0.96), rgba(30, 64, 175, 0.9)),
+    radial-gradient(circle at right, rgba(6, 182, 212, 0.4), transparent 38%);
+  box-shadow: var(--j-shadow);
+  margin-bottom: 22px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 22px;
+  overflow: hidden;
+  position: relative;
+}
+
+.jatele-hero::after {
+  content: "";
+  width: 220px;
+  height: 220px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  position: absolute;
+  right: -70px;
+  top: -70px;
+}
+
+.jatele-hero span {
+  color: #93c5fd;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  font-size: 12px;
+}
+
+.jatele-hero h2 {
+  margin: 8px 0 8px;
+  font-weight: 800;
+  font-size: 28px;
+  letter-spacing: -0.5px;
+}
+
+.jatele-hero p {
+  margin: 0;
+  color: #dbeafe;
+  max-width: 620px;
+}
+
+.jatele-hero-user {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 20px;
+  padding: 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 230px;
+  position: relative;
+  z-index: 2;
+}
+
+.jatele-hero-user small {
+  color: #bfdbfe;
+  display: block;
+}
+
+.jatele-hero-user strong {
+  color: #fff;
+}
+
+.jatele-avatar {
+  width: 46px;
+  height: 46px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, var(--j-cyan), var(--j-blue));
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 18px;
+}
+
+.jatele-grid {
+  display: grid;
+  gap: 18px;
+  margin-bottom: 18px;
+}
+
+.jatele-grid-4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.jatele-grid-main {
+  grid-template-columns: 1.45fr 1fr;
+}
+
+.jatele-stat-card,
+.jatele-mini-card,
+.jatele-panel {
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(219, 228, 239, 0.9);
+  border-radius: var(--j-radius);
+  box-shadow: var(--j-shadow);
+}
+
+.jatele-stat-card {
+  padding: 20px;
+  display: block;
+  color: var(--j-dark);
+  text-decoration: none;
+  transition: all 0.25s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.jatele-stat-card::after {
+  content: "";
+  width: 90px;
+  height: 90px;
+  border-radius: 999px;
+  background: rgba(37, 99, 235, 0.08);
+  position: absolute;
+  right: -30px;
+  bottom: -30px;
+}
+
+.jatele-stat-card:hover {
+  transform: translateY(-4px);
+  color: var(--j-dark);
+  text-decoration: none;
+  border-color: rgba(37, 99, 235, 0.35);
+}
+
+.jatele-stat-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 16px;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  background: linear-gradient(135deg, var(--j-blue), var(--j-cyan));
+  font-size: 22px;
+  margin-bottom: 16px;
+}
+
+.jatele-stat-card span,
+.jatele-mini-card span,
+.jatele-panel-header span {
+  color: var(--j-muted);
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+}
+
+.jatele-stat-card h2 {
+  margin: 6px 0;
+  font-size: 34px;
+  font-weight: 800;
+  color: var(--j-dark);
+}
+
+.jatele-stat-card p,
+.jatele-mini-card p {
+  margin: 0;
+  color: var(--j-muted);
+  font-size: 14px;
+}
+
+.jatele-mini-card {
+  padding: 18px 20px;
+}
+
+.jatele-mini-card h3 {
+  margin: 8px 0 4px;
+  color: var(--j-dark);
+  font-weight: 800;
+  font-size: 25px;
+}
+
+.jatele-panel {
+  padding: 20px;
+  overflow: hidden;
+}
+
+.jatele-panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.jatele-panel-header h3 {
+  margin: 4px 0 0;
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--j-dark);
+}
+
+.jatele-panel-header a {
+  color: var(--j-blue);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.jatele-chart-box {
+  height: 290px;
+}
+
+.jatele-status-list {
+  display: grid;
+  gap: 12px;
+}
+
+.jatele-status-list div {
+  background: var(--j-surface-soft);
+  border: 1px solid var(--j-line);
+  border-radius: 16px;
+  padding: 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.jatele-status-list span {
+  color: var(--j-muted);
+  font-weight: 700;
+}
+
+.jatele-status-list strong {
+  color: var(--j-dark);
+  font-size: 20px;
+}
+
+.jatele-table {
+  margin-bottom: 0;
+}
+
+.jatele-table thead th {
+  border-bottom: 1px solid var(--j-line) !important;
+  color: var(--j-muted);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+}
+
+.jatele-table tbody td {
+  border-top: 1px solid #eef2f7 !important;
+  color: var(--j-dark);
+  vertical-align: middle !important;
+}
+
+.jatele-badge {
+  display: inline-flex;
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 800;
+  color: #fff;
+  letter-spacing: 0.4px;
+}
+
+.estado-REGISTRADA,
+.estado-REGISTRADO,
+.estado-DISPONIBLE,
+.estado-ENTREGADO {
+  background: var(--j-green);
+}
+
+.estado-ANULADA,
+.estado-ANULADO,
+.estado-AGOTADO,
+.estado-CANCELADO {
+  background: var(--j-red);
+}
+
+.estado-RECIBIDO {
+  background: var(--j-blue);
+}
+
+.estado-EN_REVISION {
+  background: var(--j-orange);
+}
+
+.estado-REPARADO {
+  background: var(--j-purple);
+}
+
+.estado-INACTIVO {
+  background: #475569;
+}
+
+.jatele-product-list {
+  display: grid;
+  gap: 12px;
+}
+
+.jatele-product-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  align-items: center;
+  padding: 14px;
+  border: 1px solid var(--j-line);
+  background: var(--j-surface-soft);
+  border-radius: 16px;
+}
+
+.jatele-product-item strong {
+  display: block;
+  color: var(--j-dark);
+}
+
+.jatele-product-item small {
+  display: block;
+  color: var(--j-muted);
+  margin-top: 3px;
+}
+
+.jatele-product-item span {
+  display: block;
+  color: var(--j-blue-dark);
+  font-weight: 800;
+  text-align: right;
+}
+
+/* Ajustes para AdminLTE */
+.main-footer {
+  border-top: 1px solid var(--j-line) !important;
+  background: #fff !important;
+  color: var(--j-muted) !important;
+}
+
+.skin-blue .main-header .navbar {
+  background: #0f172a !important;
+}
+
+.skin-blue .main-header .logo {
+  background: #020617 !important;
+}
+
+.skin-blue .main-header .logo:hover {
+  background: #020617 !important;
+}
+
+.skin-blue .main-sidebar {
+  background: #020617 !important;
+}
+
+.skin-blue .sidebar-menu > li.header {
+  background: #020617 !important;
+  color: #64748b !important;
+}
+
+.skin-blue .sidebar-menu > li > a {
+  color: #cbd5e1 !important;
+}
+
+.skin-blue .sidebar-menu > li:hover > a,
+.skin-blue .sidebar-menu > li.active > a,
+.skin-blue .sidebar-menu > li.menu-open > a {
+  background: rgba(37, 99, 235, 0.18) !important;
+  border-left-color: var(--j-cyan) !important;
+  color: #fff !important;
+}
+
+.skin-blue .sidebar-menu .treeview-menu {
+  background: #0f172a !important;
+}
+
+.skin-blue .sidebar-menu .treeview-menu > li > a {
+  color: #94a3b8 !important;
+}
+
+.skin-blue .sidebar-menu .treeview-menu > li > a:hover {
+  color: #fff !important;
+}
+
+.user-panel {
+  border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+}
+
+/* Responsive */
+@media (max-width: 1200px) {
+  .jatele-grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .jatele-grid-main {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .jatele-header,
+  .jatele-hero {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .jatele-content {
+    padding: 15px;
+  }
+
+  .jatele-grid-4 {
+    grid-template-columns: 1fr;
+  }
+
+  .jatele-header h1 {
+    font-size: 26px;
+  }
+
+  .jatele-hero h2 {
+    font-size: 23px;
+  }
+
+  .jatele-header-actions {
+    width: 100%;
+  }
+
+  .jatele-btn-primary,
+  .jatele-btn-secondary {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .jatele-product-item {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .jatele-product-item span {
+    text-align: left;
+  }
+}

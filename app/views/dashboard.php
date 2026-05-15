@@ -1,9 +1,9 @@
 <?php
 require_once("default/seguridad.php");
 
-$nombre_usuario = $_SESSION["usuario_sesion"]["nombre"];
-$apellido_usuario = $_SESSION["usuario_sesion"]["apellido"];
-$privilegios_usuario = $_SESSION["usuario_sesion"]["id_rol"];
+$nombre_usuario = $_SESSION["usuario_sesion"]["nombre"] ?? "Usuario";
+$apellido_usuario = $_SESSION["usuario_sesion"]["apellido"] ?? "";
+$privilegios_usuario = $_SESSION["usuario_sesion"]["id_rol"] ?? 0;
 
 require_once("../models/conexion.php");
 
@@ -15,6 +15,11 @@ if (!$db) {
   die("Error de conexión a la base de datos.");
 }
 
+function h($v)
+{
+  return htmlspecialchars((string)$v, ENT_QUOTES, 'UTF-8');
+}
+
 function obtenerTotal($db, $sql)
 {
   $res = $db->query($sql);
@@ -24,365 +29,420 @@ function obtenerTotal($db, $sql)
   return 0;
 }
 
-$totalAutos = obtenerTotal($db, "SELECT COUNT(*) AS total FROM producto");
+$totalProductos = obtenerTotal($db, "SELECT COUNT(*) AS total FROM producto");
 $totalClientes = obtenerTotal($db, "SELECT COUNT(*) AS total FROM cliente");
-$totalReservas = obtenerTotal($db, "SELECT COUNT(*) AS total FROM reserva");
-$totalTiendas = obtenerTotal($db, "SELECT COUNT(*) AS total FROM tienda");
-$totalPagos = obtenerTotal($db, "SELECT COUNT(*) AS total FROM pagos WHERE estado = 'REGISTRADO'");
+$totalProveedores = obtenerTotal($db, "SELECT COUNT(*) AS total FROM proveedor");
+$totalCategorias = obtenerTotal($db, "SELECT COUNT(*) AS total FROM categoria");
 
-$reservasProceso = obtenerTotal($db, "SELECT COUNT(*) AS total FROM reserva WHERE estado_reserva = 'PROCESO'");
-$reservasAprobadas = obtenerTotal($db, "SELECT COUNT(*) AS total FROM reserva WHERE estado_reserva = 'APROBADA'");
-$reservasRechazadas = obtenerTotal($db, "SELECT COUNT(*) AS total FROM reserva WHERE estado_reserva = 'RECHAZADA'");
-$reservasFinalizadas = obtenerTotal($db, "SELECT COUNT(*) AS total FROM reserva WHERE estado_reserva = 'FINALIZADA'");
+$totalVentas = obtenerTotal($db, "SELECT COUNT(*) AS total FROM venta WHERE estado = 'REGISTRADA'");
+$totalVentasAnuladas = obtenerTotal($db, "SELECT COUNT(*) AS total FROM venta WHERE estado = 'ANULADA'");
 
-$autosDisponibles = obtenerTotal($db, "SELECT COUNT(*) AS total FROM producto WHERE estado = 'DISPONIBLE'");
-$autosNoDisponibles = obtenerTotal($db, "SELECT COUNT(*) AS total FROM producto WHERE estado = 'NO_DISPONIBLE'");
+$totalServicios = obtenerTotal($db, "SELECT COUNT(*) AS total FROM servicio_tecnico");
+$serviciosRecibidos = obtenerTotal($db, "SELECT COUNT(*) AS total FROM servicio_tecnico WHERE estado = 'RECIBIDO'");
+$serviciosRevision = obtenerTotal($db, "SELECT COUNT(*) AS total FROM servicio_tecnico WHERE estado = 'EN_REVISION'");
+$serviciosReparados = obtenerTotal($db, "SELECT COUNT(*) AS total FROM servicio_tecnico WHERE estado = 'REPARADO'");
+$serviciosEntregados = obtenerTotal($db, "SELECT COUNT(*) AS total FROM servicio_tecnico WHERE estado = 'ENTREGADO'");
+$serviciosCancelados = obtenerTotal($db, "SELECT COUNT(*) AS total FROM servicio_tecnico WHERE estado = 'CANCELADO'");
 
-/* Reservas por mes */
+$productosDisponibles = obtenerTotal($db, "SELECT COUNT(*) AS total FROM producto WHERE estado = 'DISPONIBLE'");
+$productosAgotados = obtenerTotal($db, "SELECT COUNT(*) AS total FROM producto WHERE estado = 'AGOTADO'");
+$productosInactivos = obtenerTotal($db, "SELECT COUNT(*) AS total FROM producto WHERE estado = 'INACTIVO'");
+
+$pagosRegistrados = obtenerTotal($db, "SELECT COUNT(*) AS total FROM pagos WHERE estado = 'REGISTRADO'");
+$pagosAnulados = obtenerTotal($db, "SELECT COUNT(*) AS total FROM pagos WHERE estado = 'ANULADO'");
+
+$totalIngresosVentas = 0;
+$resIngresosVentas = $db->query("SELECT IFNULL(SUM(total), 0) AS total FROM venta WHERE estado = 'REGISTRADA'");
+if ($resIngresosVentas && $row = $resIngresosVentas->fetch_assoc()) {
+  $totalIngresosVentas = (float)$row["total"];
+}
+
+$totalIngresosPagos = 0;
+$resIngresosPagos = $db->query("SELECT IFNULL(SUM(monto), 0) AS total FROM pagos WHERE estado = 'REGISTRADO'");
+if ($resIngresosPagos && $row = $resIngresosPagos->fetch_assoc()) {
+  $totalIngresosPagos = (float)$row["total"];
+}
+
 $labelsMes = [];
 $dataMes = [];
 
 $sqlMes = "
-    SELECT DATE_FORMAT(fecha_reserva, '%Y-%m') AS mes, COUNT(*) AS total
-    FROM reserva
-    GROUP BY DATE_FORMAT(fecha_reserva, '%Y-%m')
-    ORDER BY mes ASC
+  SELECT DATE_FORMAT(fecha_venta, '%Y-%m') AS mes, COUNT(*) AS total
+  FROM venta
+  WHERE estado = 'REGISTRADA'
+  GROUP BY DATE_FORMAT(fecha_venta, '%Y-%m')
+  ORDER BY mes ASC
 ";
+
 $resMes = $db->query($sqlMes);
 if ($resMes) {
   while ($row = $resMes->fetch_assoc()) {
-    $labelsMes[] = $row['mes'];
-    $dataMes[] = (int)$row['total'];
+    $labelsMes[] = $row["mes"];
+    $dataMes[] = (int)$row["total"];
   }
 }
 
-/* Últimas reservas */
-$ultimasReservas = [];
-$sqlUltimasReservas = "
-    SELECT r.id_reserva, r.fecha_reserva, r.estado_reserva,
-           c.nombres AS cliente_nombre,
-           p.nombre_producto, p.placa,
-           t.nombre_tienda
-    FROM reserva r
-    INNER JOIN cliente c ON c.id_cliente = r.id_cliente
-    INNER JOIN producto p ON p.id_producto = r.id_producto
-    LEFT JOIN tienda t ON t.id_tienda = p.id_tienda
-    ORDER BY r.id_reserva DESC
-    LIMIT 5
+$ultimasVentas = [];
+$sqlUltimasVentas = "
+  SELECT 
+    v.id_venta,
+    v.fecha_venta,
+    v.total,
+    v.metodo_pago,
+    v.estado,
+    c.nombres AS cliente_nombre
+  FROM venta v
+  INNER JOIN cliente c ON c.id_cliente = v.id_cliente
+  ORDER BY v.id_venta DESC
+  LIMIT 6
 ";
-$resUltimasReservas = $db->query($sqlUltimasReservas);
-if ($resUltimasReservas) {
-  while ($row = $resUltimasReservas->fetch_assoc()) {
-    $ultimasReservas[] = $row;
+
+$resUltimasVentas = $db->query($sqlUltimasVentas);
+if ($resUltimasVentas) {
+  while ($row = $resUltimasVentas->fetch_assoc()) {
+    $ultimasVentas[] = $row;
   }
 }
 
-/* Últimos autos */
-$ultimosAutos = [];
-$sqlUltimosAutos = "
-    SELECT p.nombre_producto, p.marca, p.modelo, p.placa, p.estado, t.nombre_tienda
-    FROM producto p
-    LEFT JOIN tienda t ON t.id_tienda = p.id_tienda
-    ORDER BY p.id_producto DESC
-    LIMIT 5
+$ultimosProductos = [];
+$sqlUltimosProductos = "
+  SELECT 
+    p.nombre_producto,
+    p.marca,
+    p.modelo,
+    p.stock,
+    p.precio_venta,
+    p.estado,
+    c.nombre_categoria
+  FROM producto p
+  INNER JOIN categoria c ON c.id_categoria = p.id_categoria
+  ORDER BY p.id_producto DESC
+  LIMIT 6
 ";
-$resUltimosAutos = $db->query($sqlUltimosAutos);
-if ($resUltimosAutos) {
-  while ($row = $resUltimosAutos->fetch_assoc()) {
-    $ultimosAutos[] = $row;
+
+$resUltimosProductos = $db->query($sqlUltimosProductos);
+if ($resUltimosProductos) {
+  while ($row = $resUltimosProductos->fetch_assoc()) {
+    $ultimosProductos[] = $row;
+  }
+}
+
+$ultimosServicios = [];
+$sqlUltimosServicios = "
+  SELECT 
+    s.id_servicio,
+    s.equipo,
+    s.marca,
+    s.modelo,
+    s.estado,
+    s.fecha_ingreso,
+    c.nombres AS cliente_nombre
+  FROM servicio_tecnico s
+  INNER JOIN cliente c ON c.id_cliente = s.id_cliente
+  ORDER BY s.id_servicio DESC
+  LIMIT 6
+";
+
+$resUltimosServicios = $db->query($sqlUltimosServicios);
+if ($resUltimosServicios) {
+  while ($row = $resUltimosServicios->fetch_assoc()) {
+    $ultimosServicios[] = $row;
   }
 }
 ?>
 <!DOCTYPE html>
-<html>
+<html lang="es">
 
 <head>
   <meta charset="utf-8" />
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-  <title>Dashboard | CarRentbit</title>
-
+  <title>Dashboard | Jatele</title>
   <meta content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" name="viewport" />
-  <?php include_once("default/links-head.php") ?>
 
-  <style>
-    .dashboard-card {
-      border-radius: 10px;
-      overflow: hidden;
-      box-shadow: 0 3px 10px rgba(0,0,0,.08);
-    }
-    .dashboard-card .inner h3 {
-      font-size: 30px;
-      font-weight: bold;
-    }
-    .dashboard-card .inner p {
-      font-size: 15px;
-      margin: 0;
-    }
-    .box-dashboard {
-      border-top: 3px solid #3c8dbc;
-      border-radius: 8px;
-    }
-    .estado-badge {
-      display: inline-block;
-      padding: 4px 10px;
-      border-radius: 12px;
-      font-size: 12px;
-      font-weight: bold;
-      color: #fff;
-    }
-    .estado-PROCESO { background: #f39c12; }
-    .estado-APROBADA { background: #00a65a; }
-    .estado-RECHAZADA { background: #dd4b39; }
-    .estado-FINALIZADA { background: #3c8dbc; }
-
-    .estado-auto-DISPONIBLE { background: #00a65a; }
-    .estado-auto-NO_DISPONIBLE { background: #dd4b39; }
-  </style>
+ <?php include_once("default/links-head.php") ?>
+<link rel="stylesheet" href="assets/css/dashboard-tech.css?v=1">
+ 
 </head>
 
-<body class="hold-transition skin-blue sidebar-mini">
+<body class="hold-transition skin-blue sidebar-mini jatele-body">
   <div class="wrapper">
+
     <?php require_once("default/navigation.php") ?>
 
-    <div class="content-wrapper">
+    <div class="content-wrapper jatele-wrapper">
 
-      <section class="content-header">
-        <h1>Dashboard <small>Panel principal</small></h1>
-        <ol class="breadcrumb">
-          <li><a href="#"><i class="fa fa-dashboard"></i> Home</a></li>
-          <li class="active">Dashboard</li>
-        </ol>
-        <a href="../controllers/ExportarExcelController.php?reporte=general" class="btn btn-success">
-    <i class="fa fa-file-excel-o"></i> Exportar reporte general
-</a>
+      <section class="content-header jatele-header">
+        <div>
+          <span class="jatele-label">Panel administrativo</span>
+          <h1>Dashboard Jatele</h1>
+          <p>Gestión tecnológica de productos, ventas, clientes, proveedores y servicio técnico.</p>
+        </div>
+
+        <div class="jatele-header-actions">
+          <a href="#" class="jatele-btn-secondary">
+            <i class="fa fa-refresh"></i> Actualizar
+          </a>
+        </div>
       </section>
 
-      <section class="content">
+      <section class="content jatele-content">
 
-        <!-- Resumen principal -->
-        <div class="row">
-          <div class="col-lg-3 col-xs-6">
-            <div class="small-box bg-aqua dashboard-card">
-              <div class="inner">
-                <h3><?= $totalAutos ?></h3>
-                <p>Total de Autos</p>
-              </div>
-              <div class="icon">
-                <i class="ion ion-model-s"></i>
-              </div>
-              <a href="panel_productos_reportes.php" class="small-box-footer">
-                Ver autos <i class="fa fa-arrow-circle-right"></i>
-              </a>
-            </div>
+        <div class="jatele-hero">
+          <div>
+            <span>Sistema empresarial</span>
+            <h2>Jatele Technology Control Center</h2>
+            <p>
+              Visualiza indicadores clave de inventario, ventas, pagos y soporte técnico desde un solo panel.
+            </p>
           </div>
 
-          <div class="col-lg-3 col-xs-6">
-            <div class="small-box bg-green dashboard-card">
-              <div class="inner">
-                <h3><?= $totalClientes ?></h3>
-                <p>Total de Clientes</p>
-              </div>
-              <div class="icon">
-                <i class="ion ion-person-stalker"></i>
-              </div>
-              <a href="panel_clientes_reportes.php" class="small-box-footer">
-                Ver clientes <i class="fa fa-arrow-circle-right"></i>
-              </a>
+          <div class="jatele-hero-user">
+            <div class="jatele-avatar">
+              <?= strtoupper(substr($nombre_usuario, 0, 1)); ?>
             </div>
-          </div>
-
-          <div class="col-lg-3 col-xs-6">
-            <div class="small-box bg-yellow dashboard-card">
-              <div class="inner">
-                <h3><?= $totalReservas ?></h3>
-                <p>Total de Reservas</p>
-              </div>
-              <div class="icon">
-                <i class="ion ion-calendar"></i>
-              </div>
-              <a href="panel_reservas_reportes.php" class="small-box-footer">
-                Ver reservas <i class="fa fa-arrow-circle-right"></i>
-              </a>
-            </div>
-          </div>
-
-          <div class="col-lg-3 col-xs-6">
-            <div class="small-box bg-red dashboard-card">
-              <div class="inner">
-                <h3><?= $totalTiendas ?></h3>
-                <p>Total de Tiendas</p>
-              </div>
-              <div class="icon">
-                <i class="ion ion-home"></i>
-              </div>
-              <a href="panel_tienda_reportes.php" class="small-box-footer">
-                Ver tiendas <i class="fa fa-arrow-circle-right"></i>
-              </a>
+            <div>
+              <small>Sesión activa</small>
+              <strong><?= h($nombre_usuario . " " . $apellido_usuario) ?></strong>
             </div>
           </div>
         </div>
 
-        <!-- Resumen secundario -->
-        <div class="row">
-          <div class="col-md-3">
-            <div class="info-box">
-              <span class="info-box-icon bg-green"><i class="fa fa-check"></i></span>
-              <div class="info-box-content">
-                <span class="info-box-text">Reservas aprobadas</span>
-                <span class="info-box-number"><?= $reservasAprobadas ?></span>
-              </div>
+        <div class="jatele-grid jatele-grid-4">
+          <a href="panel_productos_reportes.php" class="jatele-stat-card">
+            <div class="jatele-stat-icon">
+              <i class="fa fa-mobile"></i>
             </div>
+            <span>Productos</span>
+            <h2><?= $totalProductos ?></h2>
+            <p>Equipos y accesorios registrados</p>
+          </a>
+
+          <a href="panel_clientes_reportes.php" class="jatele-stat-card">
+            <div class="jatele-stat-icon">
+              <i class="fa fa-users"></i>
+            </div>
+            <span>Clientes</span>
+            <h2><?= $totalClientes ?></h2>
+            <p>Clientes activos en el sistema</p>
+          </a>
+
+          <a href="panel_ventas_reportes.php" class="jatele-stat-card">
+            <div class="jatele-stat-icon">
+              <i class="fa fa-shopping-cart"></i>
+            </div>
+            <span>Ventas</span>
+            <h2><?= $totalVentas ?></h2>
+            <p>Ventas registradas correctamente</p>
+          </a>
+
+          <a href="panel_servicio_tecnico_reportes.php" class="jatele-stat-card">
+            <div class="jatele-stat-icon">
+              <i class="fa fa-wrench"></i>
+            </div>
+            <span>Servicio técnico</span>
+            <h2><?= $totalServicios ?></h2>
+            <p>Equipos ingresados a soporte</p>
+          </a>
+        </div>
+
+        <div class="jatele-grid jatele-grid-4">
+          <div class="jatele-mini-card">
+            <span>Ingresos por ventas</span>
+            <h3>S/ <?= number_format($totalIngresosVentas, 2) ?></h3>
+            <p>Total de ventas registradas</p>
           </div>
 
-          <div class="col-md-3">
-            <div class="info-box">
-              <span class="info-box-icon bg-yellow"><i class="fa fa-clock-o"></i></span>
-              <div class="info-box-content">
-                <span class="info-box-text">Reservas en proceso</span>
-                <span class="info-box-number"><?= $reservasProceso ?></span>
-              </div>
-            </div>
+          <div class="jatele-mini-card">
+            <span>Pagos registrados</span>
+            <h3>S/ <?= number_format($totalIngresosPagos, 2) ?></h3>
+            <p><?= $pagosRegistrados ?> pagos válidos</p>
           </div>
 
-          <div class="col-md-3">
-            <div class="info-box">
-              <span class="info-box-icon bg-blue"><i class="fa fa-car"></i></span>
-              <div class="info-box-content">
-                <span class="info-box-text">Autos disponibles</span>
-                <span class="info-box-number"><?= $autosDisponibles ?></span>
-              </div>
-            </div>
+          <div class="jatele-mini-card">
+            <span>Stock disponible</span>
+            <h3><?= $productosDisponibles ?></h3>
+            <p><?= $productosAgotados ?> productos agotados</p>
           </div>
 
-          <div class="col-md-3">
-            <div class="info-box">
-              <span class="info-box-icon bg-red"><i class="fa fa-credit-card"></i></span>
-              <div class="info-box-content">
-                <span class="info-box-text">Pagos registrados</span>
-                <span class="info-box-number"><?= $totalPagos ?></span>
-              </div>
-            </div>
+          <div class="jatele-mini-card">
+            <span>Proveedores</span>
+            <h3><?= $totalProveedores ?></h3>
+            <p><?= $totalCategorias ?> categorías registradas</p>
           </div>
         </div>
 
-        <div class="row">
-          <!-- Grafico -->
-          <div class="col-md-8">
-            <div class="box box-dashboard">
-              <div class="box-header with-border">
-                <h3 class="box-title">Reservas por mes</h3>
+        <div class="jatele-grid jatele-grid-main">
+          <div class="jatele-panel">
+            <div class="jatele-panel-header">
+              <div>
+                <span>Analítica comercial</span>
+                <h3>Ventas por mes</h3>
               </div>
-              <div class="box-body">
-                <canvas id="graficoReservas" height="110"></canvas>
-              </div>
+            </div>
+            <div class="jatele-chart-box">
+              <canvas id="graficoVentas"></canvas>
             </div>
           </div>
 
-          <!-- Estado reservas -->
-          <div class="col-md-4">
-            <div class="box box-dashboard">
-              <div class="box-header with-border">
-                <h3 class="box-title">Resumen de estados</h3>
+          <div class="jatele-panel">
+            <div class="jatele-panel-header">
+              <div>
+                <span>Estado operativo</span>
+                <h3>Resumen general</h3>
               </div>
-              <div class="box-body">
-                <p><strong>PROCESO:</strong> <?= $reservasProceso ?></p>
-                <p><strong>APROBADA:</strong> <?= $reservasAprobadas ?></p>
-                <p><strong>RECHAZADA:</strong> <?= $reservasRechazadas ?></p>
-                <p><strong>FINALIZADA:</strong> <?= $reservasFinalizadas ?></p>
-                <hr>
-                <p><strong>Autos DISPONIBLES:</strong> <?= $autosDisponibles ?></p>
-                <p><strong>Autos NO DISPONIBLES:</strong> <?= $autosNoDisponibles ?></p>
+            </div>
+
+            <div class="jatele-status-list">
+              <div>
+                <span>Productos disponibles</span>
+                <strong><?= $productosDisponibles ?></strong>
+              </div>
+              <div>
+                <span>Productos agotados</span>
+                <strong><?= $productosAgotados ?></strong>
+              </div>
+              <div>
+                <span>Servicios en revisión</span>
+                <strong><?= $serviciosRevision ?></strong>
+              </div>
+              <div>
+                <span>Servicios reparados</span>
+                <strong><?= $serviciosReparados ?></strong>
+              </div>
+              <div>
+                <span>Ventas anuladas</span>
+                <strong><?= $totalVentasAnuladas ?></strong>
+              </div>
+              <div>
+                <span>Pagos anulados</span>
+                <strong><?= $pagosAnulados ?></strong>
               </div>
             </div>
           </div>
         </div>
 
-        <div class="row">
-          <!-- Últimas reservas -->
-          <div class="col-md-7">
-            <div class="box box-dashboard">
-              <div class="box-header with-border">
-                <h3 class="box-title">Últimas reservas</h3>
+        <div class="jatele-grid jatele-grid-main">
+          <div class="jatele-panel">
+            <div class="jatele-panel-header">
+              <div>
+                <span>Actividad reciente</span>
+                <h3>Últimas ventas</h3>
               </div>
-              <div class="box-body table-responsive">
-                <table class="table table-bordered table-hover">
-                  <thead>
-                    <tr>
-                      <th>#</th>
-                      <th>Cliente</th>
-                      <th>Vehículo</th>
-                      <th>Tienda</th>
-                      <th>Fecha</th>
-                      <th>Estado</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <?php if (count($ultimasReservas) > 0): ?>
-                      <?php foreach ($ultimasReservas as $r): ?>
-                        <tr>
-                          <td><?= $r['id_reserva'] ?></td>
-                          <td><?= htmlspecialchars($r['cliente_nombre']) ?></td>
-                          <td><?= htmlspecialchars($r['nombre_producto']) ?> (<?= htmlspecialchars($r['placa']) ?>)</td>
-                          <td><?= htmlspecialchars($r['nombre_tienda']) ?></td>
-                          <td><?= htmlspecialchars($r['fecha_reserva']) ?></td>
-                          <td>
-                            <span class="estado-badge estado-<?= $r['estado_reserva'] ?>">
-                              <?= htmlspecialchars($r['estado_reserva']) ?>
-                            </span>
-                          </td>
-                        </tr>
-                      <?php endforeach; ?>
-                    <?php else: ?>
+              <a href="panel_ventas_reportes.php">Ver todo</a>
+            </div>
+
+            <div class="table-responsive">
+              <table class="table jatele-table">
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>Cliente</th>
+                    <th>Fecha</th>
+                    <th>Método</th>
+                    <th>Total</th>
+                    <th>Estado</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <?php if (count($ultimasVentas) > 0): ?>
+                    <?php foreach ($ultimasVentas as $v): ?>
                       <tr>
-                        <td colspan="6" class="text-center text-muted">No hay reservas registradas</td>
+                        <td><?= h($v["id_venta"]) ?></td>
+                        <td><?= h($v["cliente_nombre"]) ?></td>
+                        <td><?= h($v["fecha_venta"]) ?></td>
+                        <td><?= h($v["metodo_pago"]) ?></td>
+                        <td>S/ <?= number_format((float)$v["total"], 2) ?></td>
+                        <td>
+                          <span class="jatele-badge estado-<?= h($v["estado"]) ?>">
+                            <?= h($v["estado"]) ?>
+                          </span>
+                        </td>
                       </tr>
-                    <?php endif; ?>
-                  </tbody>
-                </table>
-              </div>
+                    <?php endforeach; ?>
+                  <?php else: ?>
+                    <tr>
+                      <td colspan="6" class="text-center text-muted">No hay ventas registradas.</td>
+                    </tr>
+                  <?php endif; ?>
+                </tbody>
+              </table>
             </div>
           </div>
 
-          <!-- Últimos autos -->
-          <div class="col-md-5">
-            <div class="box box-dashboard">
-              <div class="box-header with-border">
-                <h3 class="box-title">Últimos autos registrados</h3>
+          <div class="jatele-panel">
+            <div class="jatele-panel-header">
+              <div>
+                <span>Inventario</span>
+                <h3>Últimos productos</h3>
               </div>
-              <div class="box-body table-responsive">
-                <table class="table table-bordered table-hover">
-                  <thead>
-                    <tr>
-                      <th>Vehículo</th>
-                      <th>Tienda</th>
-                      <th>Estado</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <?php if (count($ultimosAutos) > 0): ?>
-                      <?php foreach ($ultimosAutos as $a): ?>
-                        <tr>
-                          <td>
-                            <?= htmlspecialchars($a['nombre_producto']) ?><br>
-                            <small><?= htmlspecialchars($a['marca']) ?> / <?= htmlspecialchars($a['modelo']) ?> - <?= htmlspecialchars($a['placa']) ?></small>
-                          </td>
-                          <td><?= htmlspecialchars($a['nombre_tienda']) ?></td>
-                          <td>
-                            <span class="estado-badge estado-auto-<?= $a['estado'] ?>">
-                              <?= htmlspecialchars($a['estado']) ?>
-                            </span>
-                          </td>
-                        </tr>
-                      <?php endforeach; ?>
-                    <?php else: ?>
-                      <tr>
-                        <td colspan="3" class="text-center text-muted">No hay autos registrados</td>
-                      </tr>
-                    <?php endif; ?>
-                  </tbody>
-                </table>
-              </div>
+              <a href="panel_productos_reportes.php">Ver todo</a>
             </div>
+
+            <div class="jatele-product-list">
+              <?php if (count($ultimosProductos) > 0): ?>
+                <?php foreach ($ultimosProductos as $p): ?>
+                  <div class="jatele-product-item">
+                    <div>
+                      <strong><?= h($p["nombre_producto"]) ?></strong>
+                      <small><?= h($p["marca"]) ?> / <?= h($p["modelo"]) ?> · <?= h($p["nombre_categoria"]) ?></small>
+                    </div>
+                    <div>
+                      <span>S/ <?= number_format((float)$p["precio_venta"], 2) ?></span>
+                      <small>Stock: <?= h($p["stock"]) ?></small>
+                    </div>
+                  </div>
+                <?php endforeach; ?>
+              <?php else: ?>
+                <p class="text-muted">No hay productos registrados.</p>
+              <?php endif; ?>
+            </div>
+          </div>
+        </div>
+
+        <div class="jatele-panel">
+          <div class="jatele-panel-header">
+            <div>
+              <span>Soporte técnico</span>
+              <h3>Últimos servicios ingresados</h3>
+            </div>
+            <a href="panel_servicio_tecnico_reportes.php">Ver todo</a>
+          </div>
+
+          <div class="table-responsive">
+            <table class="table jatele-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Cliente</th>
+                  <th>Equipo</th>
+                  <th>Marca</th>
+                  <th>Fecha ingreso</th>
+                  <th>Estado</th>
+                </tr>
+              </thead>
+              <tbody>
+                <?php if (count($ultimosServicios) > 0): ?>
+                  <?php foreach ($ultimosServicios as $s): ?>
+                    <tr>
+                      <td><?= h($s["id_servicio"]) ?></td>
+                      <td><?= h($s["cliente_nombre"]) ?></td>
+                      <td><?= h($s["equipo"]) ?> <?= h($s["modelo"]) ?></td>
+                      <td><?= h($s["marca"]) ?></td>
+                      <td><?= h($s["fecha_ingreso"]) ?></td>
+                      <td>
+                        <span class="jatele-badge estado-<?= h($s["estado"]) ?>">
+                          <?= h($s["estado"]) ?>
+                        </span>
+                      </td>
+                    </tr>
+                  <?php endforeach; ?>
+                <?php else: ?>
+                  <tr>
+                    <td colspan="6" class="text-center text-muted">No hay servicios registrados.</td>
+                  </tr>
+                <?php endif; ?>
+              </tbody>
+            </table>
           </div>
         </div>
 
@@ -396,48 +456,42 @@ if ($resUltimosAutos) {
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
   <script>
-    const ctx = document.getElementById('graficoReservas').getContext('2d');
+    const ctxVentas = document.getElementById('graficoVentas');
 
-    new Chart(ctx, {
-      type: 'bar',
-      data: {
-        labels: <?= json_encode($labelsMes) ?>,
-        datasets: [{
-          label: 'Reservas',
-          data: <?= json_encode($dataMes) ?>,
-          borderWidth: 1
-        }]
-      },
-      options: {
-        responsive: true,
-        plugins: {
-          legend: {
-            display: true
-          }
+    if (ctxVentas) {
+      new Chart(ctxVentas, {
+        type: 'line',
+        data: {
+          labels: <?= json_encode($labelsMes) ?>,
+          datasets: [{
+            label: 'Ventas registradas',
+            data: <?= json_encode($dataMes) ?>,
+            borderWidth: 3,
+            tension: 0.35,
+            fill: true,
+            pointRadius: 4
+          }]
         },
-        scales: {
-          y: {
-            beginAtZero: true,
-            ticks: {
-              precision: 0
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              display: true
+            }
+          },
+          scales: {
+            y: {
+              beginAtZero: true,
+              ticks: {
+                precision: 0
+              }
             }
           }
         }
-      }
-    });
-    function exportarGeneralExcel() {
-    let buscar = "";
-
-    let url = "../controllers/ExportarExcelController.php?reporte=general";
-
-    if (buscar !== "") {
-        url += "&buscar=" + encodeURIComponent(buscar);
+      });
     }
-
-    window.location.href = url;
-}
   </script>
-  
-</body>
 
+</body>
 </html>
